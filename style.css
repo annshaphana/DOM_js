@@ -1,0 +1,56 @@
+
+  .my-class {
+    background-color: lightblue;
+    text-align: center;
+    padding: 10px;
+    font-size: 20px;
+    margin-top: 10px;
+  }
+  /* .active {
+    background-color: rgb(175, 138, 181);
+    color: rgb(197, 101, 101);
+  } */
+  .toggle-me {
+    padding: 10px;
+    border: 1px solid rgb(168, 40, 40);
+    cursor: pointer;
+  }
+
+  .parent {
+    border: 2px solid #444;
+    padding: 10px;
+    margin-bottom: 15px;
+  }
+
+  .child {
+    background-color: #f0f0f0;
+    padding: 5px;
+    margin: 5px 0;
+  }
+
+  button {
+    margin-right: 10px;
+    margin-bottom: 10px;
+  }
+
+  .error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+  }
+  .invalid {
+    border-color: red;
+  }
+
+  .dropdown-menu {
+    display: none;
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 150px;
+    background-color: #f9f9f9;
+    position: absolute;
+  }
+
+  .dropdown-menu.show {
+    display: block;
+  }
