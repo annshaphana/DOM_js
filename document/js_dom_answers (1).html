@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript & DOM Answers - Detailed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 36px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        
+        h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 25px;
+            border-left: 4px solid #4CAF50;
+            padding-left: 15px;
+            background: #f0f8f0;
+            padding: 12px 15px;
+        }
+        
+        .answer-block {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #fafafa;
+            border-radius: 5px;
+            border-left: 3px solid #4CAF50;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+        
+        .question-text {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .answer {
+            color: #333;
+            margin-top: 10px;
+        }
+        
+        .explanation {
+            background: #fff9e6;
+            padding: 15px;
+            border-left: 3px solid #ffc107;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            color: #f57c00;
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+            font-size: 14px;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 18px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .code-comment {
+            color: #75715e;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 8px;
+        }
+        
+        li {
+            margin-bottom: 6px;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #45a049;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 40px;
+            }
+            
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <button class="download-btn" onclick="window.print()">📄 Download PDF</button> -->
+    
+    <div class="container">
+        <div class="header">
+            <h1>JavaScript & DOM Answer Key</h1>
+            <p class="subtitle">Complete Solutions with Line-by-Line Explanations</p>
+        </div>
+        
+        <div class="section">
+            <h2>DOM Logic-Based - Detailed Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q63. Change background color of all paragraphs to yellow when button clicked</div>
+                <div class="answer">
+<pre>// Select the button element from the DOM
+const button = document.querySelector('button');
+
+// Add a click event listener to the button
+button.addEventListener('click', () => {
+    // Select all paragraph elements on the page
+    const paragraphs = document.querySelectorAll('p');
+    
+    // Loop through each paragraph
+    paragraphs.forEach(p => {
+        // Change the background color to yellow
+        p.style.backgroundColor = 'yellow';
+    });
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 1-2:</strong> <code>document.querySelector('button')</code> finds the first button element in the document<br>
+                        <strong>Line 4:</strong> <code>addEventListener('click', ...)</code> attaches a function that runs when button is clicked<br>
+                        <strong>Line 6:</strong> <code>querySelectorAll('p')</code> returns a NodeList of all paragraph elements<br>
+                        <strong>Line 9:</strong> <code>forEach()</code> iterates through each paragraph in the list<br>
+                        <strong>Line 11:</strong> <code>style.backgroundColor</code> directly modifies the inline CSS of each paragraph
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q64. Create a div, add class, set text, and append to body</div>
+                <div class="answer">
+<pre>// Create a new div element in memory (not yet in DOM)
+const newDiv = document.createElement('div');
+
+// Add a CSS class to the div
+newDiv.className = 'my-class';
+// Alternative: newDiv.classList.add('my-class');
+
+// Set the text content of the div
+newDiv.textContent = 'Hello World';
+
+// Append the div to the body (now it appears on page)
+document.body.appendChild(newDiv);</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2:</strong> <code>createElement('div')</code> creates a new div element (exists in memory only)<br>
+                        <strong>Line 5:</strong> <code>className</code> sets the class attribute (overwrites existing classes)<br>
+                        <strong>Line 6:</strong> <code>classList.add()</code> alternative - adds class without overwriting<br>
+                        <strong>Line 9:</strong> <code>textContent</code> sets the text inside the div (safer than innerHTML)<br>
+                        <strong>Line 12:</strong> <code>appendChild()</code> adds the div as the last child of body element
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q65. Toggle a CSS class on click</div>
+                <div class="answer">
+<pre>// Select the element to toggle
+const element = document.querySelector('.toggle-me');
+
+// Add click event listener
+element.addEventListener('click', () => {
+    // Toggle the 'active' class (add if absent, remove if present)
+    element.classList.toggle('active');
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2:</strong> Finds the first element with class 'toggle-me'<br>
+                        <strong>Line 5:</strong> Arrow function executes when element is clicked<br>
+                        <strong>Line 7:</strong> <code>classList.toggle()</code> adds class if it doesn't exist, removes it if it does - perfect for on/off states
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q66. Remove all child elements from parent</div>
+                <div class="answer">
+<pre>// Select the parent element
+const parent = document.querySelector('.parent');
+
+// Method 1: Set innerHTML to empty string (fastest)
+parent.innerHTML = '';
+
+// Method 2: Loop and remove each child (more control)
+while (parent.firstChild) {
+    parent.removeChild(parent.firstChild);
+}
+
+// Method 3: Modern approach (best practice)
+parent.replaceChildren();</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 5:</strong> Setting <code>innerHTML = ''</code> removes all HTML content instantly<br>
+                        <strong>Line 8-10:</strong> <code>while</code> loop continues as long as parent has a firstChild<br>
+                        <strong>Line 9:</strong> <code>removeChild()</code> removes the first child on each iteration<br>
+                        <strong>Line 13:</strong> <code>replaceChildren()</code> with no arguments removes all children (modern, clean method)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q67. Count number of li elements in ul</div>
+                <div class="answer">
+<pre>// Select the ul element
+const ul = document.querySelector('ul');
+
+// Get all li elements inside ul and count them
+const count = ul.querySelectorAll('li').length;
+
+// Display the count
+console.log(`Number of list items: ${count}`);</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2:</strong> Finds the first ul element in the document<br>
+                        <strong>Line 5:</strong> <code>ul.querySelectorAll('li')</code> finds all li children of the ul<br>
+                        <strong>Line 5:</strong> <code>.length</code> property returns the number of elements in the NodeList<br>
+                        <strong>Line 8:</strong> Template literal displays the count in a formatted string
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q68. Get elements by class and change text color</div>
+                <div class="answer">
+<pre>// Select all elements with the class 'my-class'
+const elements = document.querySelectorAll('.my-class');
+
+// Loop through each element
+elements.forEach(el => {
+    // Change the text color to red
+    el.style.color = 'red';
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2:</strong> <code>querySelectorAll('.my-class')</code> returns NodeList of all matching elements<br>
+                        <strong>Line 5:</strong> <code>forEach()</code> iterates through the NodeList<br>
+                        <strong>Line 5:</strong> <code>el</code> is the parameter representing each element in the iteration<br>
+                        <strong>Line 7:</strong> <code>style.color</code> sets the CSS color property inline for each element
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q69. Event delegation for multiple buttons</div>
+                <div class="answer">
+<pre>// Select the container that holds all buttons
+const container = document.querySelector('.button-container');
+
+// Add ONE event listener to the container (not each button)
+container.addEventListener('click', (e) => {
+    // Check if the clicked element is a button
+    if (e.target.tagName === 'BUTTON') {
+        // Log which button was clicked
+        console.log('Button clicked:', e.target.textContent);
+        // Handle button click here
+    }
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2:</strong> Select parent container instead of individual buttons<br>
+                        <strong>Line 5:</strong> <code>e</code> is the event object containing info about the click<br>
+                        <strong>Line 7:</strong> <code>e.target</code> is the actual element that was clicked<br>
+                        <strong>Line 7:</strong> <code>tagName === 'BUTTON'</code> checks if clicked element is a button (tagName is always uppercase)<br>
+                        <strong>Line 9:</strong> <code>e.target.textContent</code> gets the text inside the clicked button<br>
+                        <strong>Why this works:</strong> Event bubbles up from button to container, more efficient than multiple listeners
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q70. Simple form validator</div>
+                <div class="answer">
+<pre>// Select form, input, and error message elements
+const form = document.querySelector('form');
+const input = document.querySelector('#username');
+const error = document.querySelector('.error');
+
+// Listen for form submission
+form.addEventListener('submit', (e) => {
+    // Check if input is empty (trim removes whitespace)
+    if (input.value.trim() === '') {
+        // Prevent form from submitting
+        e.preventDefault();
+        // Display error message
+        error.textContent = 'This field is required';
+        // Add invalid styling class
+        input.classList.add('invalid');
+    } else {
+        // Clear error message if input is valid
+        error.textContent = '';
+        // Remove invalid styling
+        input.classList.remove('invalid');
+        // Form will submit normally
+    }
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 7:</strong> <code>submit</code> event fires when form is submitted<br>
+                        <strong>Line 9:</strong> <code>.trim()</code> removes spaces from start/end of string<br>
+                        <strong>Line 9:</strong> <code>=== ''</code> checks if string is empty after trimming<br>
+                        <strong>Line 11:</strong> <code>e.preventDefault()</code> stops form from submitting to server<br>
+                        <strong>Line 13:</strong> Sets error message text to be displayed to user<br>
+                        <strong>Line 15:</strong> Adds CSS class for visual feedback (e.g., red border)<br>
+                        <strong>Line 16-20:</strong> Else block runs when validation passes
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q71. Show/hide dropdown menu</div>
+                <div class="answer">
+<pre>// Select the button that toggles dropdown
+const button = document.querySelector('.dropdown-btn');
+// Select the dropdown menu element
+const menu = document.querySelector('.dropdown-menu');
+
+// Add click event to button
+button.addEventListener('click', () => {
+    // Toggle 'show' class to show/hide menu
+    menu.classList.toggle('show');
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2-4:</strong> Store references to button and menu elements<br>
+                        <strong>Line 9:</strong> <code>toggle('show')</code> switches the class on/off each click<br>
+                        <strong>CSS needed:</strong> .show class should set display:block or visibility:visible<br>
+                        <strong>Alternative:</strong> Could use <code>menu.style.display = menu.style.display === 'none' ? 'block' : 'none';</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q72. Change image on hover</div>
+                <div class="answer">
+<pre>// Select the image element
+const img = document.querySelector('img');
+// Store original image source
+const originalSrc = img.src;
+// Define hover image source
+const hoverSrc = 'hover-image.jpg';
+
+// When mouse enters image area
+img.addEventListener('mouseenter', () => {
+    // Change to hover image
+    img.src = hoverSrc;
+});
+
+// When mouse leaves image area
+img.addEventListener('mouseleave', () => {
+    // Change back to original image
+    img.src = originalSrc;
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 4:</strong> <code>img.src</code> gets current image URL, stored for later restoration<br>
+                        <strong>Line 9:</strong> <code>mouseenter</code> event fires when cursor enters element boundaries<br>
+                        <strong>Line 11:</strong> Changing <code>src</code> property swaps the image<br>
+                        <strong>Line 15:</strong> <code>mouseleave</code> fires when cursor exits element<br>
+                        <strong>Line 17:</strong> Restores original image using saved reference<br>
+                        <strong>Note:</strong> mouseenter/mouseleave don't bubble, unlike mouseover/mouseout
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q73. Disable submit button until fields filled</div>
+                <div class="answer">
+<pre>// Select form and submit button
+const form = document.querySelector('form');
+const submitBtn = document.querySelector('button[type="submit"]');
+// Select all required input fields
+const requiredFields = form.querySelectorAll('[required]');
+
+// Function to check if all fields are filled
+function checkForm() {
+    // Convert NodeList to Array and check every field
+    const allFilled = Array.from(requiredFields).every(field => {
+        // Return true only if field has non-empty value
+        return field.value.trim() !== '';
+    });
+    // Enable button if all filled, disable if not
+    submitBtn.disabled = !allFilled;
+}
+
+// Add input listener to each required field
+requiredFields.forEach(field => {
+    // Check form validity on every keystroke
+    field.addEventListener('input', checkForm);
+});
+
+// Run initial check when page loads
+checkForm();</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 5:</strong> <code>[required]</code> selector finds all elements with required attribute<br>
+                        <strong>Line 10:</strong> <code>Array.from()</code> converts NodeList to Array for using .every()<br>
+                        <strong>Line 10:</strong> <code>.every()</code> returns true only if all elements pass the test<br>
+                        <strong>Line 12:</strong> Each field must have non-empty value (after trimming spaces)<br>
+                        <strong>Line 15:</strong> <code>!allFilled</code> inverts boolean - disabled when NOT all filled<br>
+                        <strong>Line 21:</strong> <code>input</code> event fires on every character typed<br>
+                        <strong>Line 25:</strong> Run once on load to set initial button state
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q74. Get input value and display in paragraph</div>
+                <div class="answer">
+<pre>// Select the input field
+const input = document.querySelector('#myInput');
+// Select the paragraph to display output
+const paragraph = document.querySelector('#output');
+// Select the button
+const button = document.querySelector('#submitBtn');
+
+// On button click, transfer input to paragraph
+button.addEventListener('click', () => {
+    // Copy input value to paragraph text
+    paragraph.textContent = input.value;
+});
+
+// Alternative: Real-time update as user types
+input.addEventListener('input', () => {
+    // Update paragraph on every keystroke
+    paragraph.textContent = input.value;
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2-6:</strong> Cache DOM element references for performance<br>
+                        <strong>Line 11:</strong> <code>input.value</code> gets the current text in the input field<br>
+                        <strong>Line 11:</strong> <code>textContent</code> sets the paragraph's text (escapes HTML for security)<br>
+                        <strong>Line 15:</strong> <code>input</code> event provides real-time updates while typing<br>
+                        <strong>Security note:</strong> Using textContent instead of innerHTML prevents XSS attacks
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q75. Add todo item on Enter key</div>
+                <div class="answer">
+<pre>// Select input field for new todos
+const input = document.querySelector('#todoInput');
+// Select the ul list to add items to
+const list = document.querySelector('#todoList');
+
+// Listen for key presses in input
+input.addEventListener('keypress', (e) => {
+    // Check if Enter key was pressed AND input has text
+    if (e.key === 'Enter' && input.value.trim() !== '') {
+        // Create new list item element
+        const li = document.createElement('li');
+        // Set the todo text
+        li.textContent = input.value;
+        // Add item to the list
+        list.appendChild(li);
+        // Clear input field for next entry
+        input.value = '';
+    }
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 7:</strong> <code>keypress</code> event fires when any key is pressed<br>
+                        <strong>Line 9:</strong> <code>e.key === 'Enter'</code> checks which key was pressed<br>
+                        <strong>Line 9:</strong> <code>&&</code> ensures both conditions true before executing<br>
+                        <strong>Line 11:</strong> Create new li element in memory<br>
+                        <strong>Line 13:</strong> Set li's text to input value<br>
+                        <strong>Line 15:</strong> Add li to the ul list (now visible on page)<br>
+                        <strong>Line 17:</strong> Reset input to empty string for next todo<br>
+                        <strong>Modern alternative:</strong> Use <code>e.key === 'Enter'</code> instead of deprecated keyCode
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q76. Clone element and append to different parent</div>
+                <div class="answer">
+<pre>// Select the element to clone
+const original = document.querySelector('#original');
+// Select the destination parent
+const newParent = document.querySelector('#newParent');
+
+// Shallow clone (element only, no children)
+const shallowClone = original.cloneNode(false);
+
+// Deep clone (element + all children + text)
+const deepClone = original.cloneNode(true);
+
+// Append the cloned element to new location
+newParent.appendChild(deepClone);</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 7:</strong> <code>cloneNode(false)</code> copies only the element itself<br>
+                        <strong>Line 10:</strong> <code>cloneNode(true)</code> copies element with all descendants<br>
+                        <strong>Line 13:</strong> <code>appendChild()</code> moves clone to new parent<br>
+                        <strong>Important:</strong> Original element remains unchanged in its location<br>
+                        <strong>Note:</strong> Event listeners are NOT copied with cloneNode<br>
+                        <strong>Use case:</strong> Deep clone for complex structures, shallow for simple elements
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q77. Highlight links on key press</div>
+                <div class="answer">
+<pre>// Listen for key presses anywhere on document
+document.addEventListener('keydown', (e) => {
+    // Check if 'h' or 'H' key was pressed
+    if (e.key === 'h' || e.key === 'H') {
+        // Select all anchor tags on page
+        const links = document.querySelectorAll('a');
+        // Loop through each link
+        links.forEach(link => {
+            // Set yellow background
+            link.style.backgroundColor = 'yellow';
+            // Set black text color for contrast
+            link.style.color = 'black';
+        });
+    }
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2:</strong> Listen on <code>document</code> to catch keypresses anywhere<br>
+                        <strong>Line 2:</strong> <code>keydown</code> fires when key is first pressed down<br>
+                        <strong>Line 4:</strong> <code>e.key</code> contains the key that was pressed as a string<br>
+                        <strong>Line 4:</strong> Check both lowercase and uppercase for convenience<br>
+                        <strong>Line 6:</strong> <code>querySelectorAll('a')</code> gets all anchor/link elements<br>
+                        <strong>Line 10-11:</strong> Apply inline styles to each link<br>
+                        <strong>Enhancement:</strong> Could toggle highlights on/off with second press
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q78. Modal that opens on click and closes when clicking outside</div>
+                <div class="answer">
+<pre>// Select the button that opens modal
+const openBtn = document.querySelector('#openModal');
+// Select the modal overlay
+const modal = document.querySelector('.modal');
+// Select the modal content box
+const modalContent = document.querySelector('.modal-content');
+
+// Open modal when button clicked
+openBtn.addEventListener('click', () => {
+    // Display the modal
+    modal.style.display = 'block';
+});
+
+// Close modal when clicking on dark overlay
+modal.addEventListener('click', (e) => {
+    // Only close if click was on overlay, not content
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+
+// Select and handle close button
+const closeBtn = document.querySelector('.close');
+closeBtn.addEventListener('click', () => {
+    // Hide modal
+    modal.style.display = 'none';
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 11:</strong> <code>display = 'block'</code> makes modal visible<br>
+                        <strong>Line 15:</strong> Listen on modal overlay for clicks<br>
+                        <strong>Line 17:</strong> <code>e.target === modal</code> ensures click was on overlay, not content inside<br>
+                        <strong>Line 17:</strong> Clicks on modal-content bubble up but are filtered out<br>
+                        <strong>Line 18:</strong> <code>display = 'none'</code> hides the modal<br>
+                        <strong>CSS needed:</strong> Modal should have position:fixed, overlay background<br>
+                        <strong>Accessibility:</strong> Should also close on ESC key press
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q79. Filter list items based on search</div>
+                <div class="answer">
+<pre>// Select the search input field
+const searchInput = document.querySelector('#search');
+// Select all items to be filtered
+const items = document.querySelectorAll('.item');
+
+// Listen for input changes in real-time
+searchInput.addEventListener('input', () => {
+    // Get search term and convert to lowercase
+    const searchTerm = searchInput.value.toLowerCase();
+    
+    // Loop through each item
+    items.forEach(item => {
+        // Get item text and convert to lowercase
+        const text = item.textContent.toLowerCase();
+        // Check if item text includes search term
+        if (text.includes(searchTerm)) {
+            // Show item if it matches
+            item.style.display = 'block';
+        } else {
+            // Hide item if it doesn't match
+            item.style.display = 'none';
+        }
+    });
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 7:</strong> <code>input</code> event fires on every character change<br>
+                        <strong>Line 9:</strong> <code>.toLowerCase()</code> makes search case-insensitive<br>
+                        <strong>Line 14:</strong> Convert item text to lowercase for comparison<br>
+                        <strong>Line 16:</strong> <code>.includes()</code> checks if text contains the search term<br>
+                        <strong>Line 18:</strong> Show matching items by setting display to block<br>
+                        <strong>Line 21:</strong> Hide non-matching items<br>
+                        <strong>Performance tip:</strong> For large lists, use debouncing to reduce function calls
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q80. Character counter for textarea</div>
+                <div class="answer">
+<pre>// Select the textarea element
+const textarea = document.querySelector('textarea');
+// Select the element displaying the count
+const counter = document.querySelector('.char-count');
+// Define maximum allowed characters
+const maxLength = 200;
+
+// Update counter on every keystroke
+textarea.addEventListener('input', () => {
+    // Get current character count
+    const currentLength = textarea.value.length;
+    // Display current count vs maximum
+    counter.textContent = `${currentLength} / ${maxLength}`;
+    
+    // Check if limit exceeded
+    if (currentLength > maxLength) {
+        // Change text to red to warn user
+        counter.style.color = 'red';
+    } else {
+        // Keep text black when within limit
+        counter.style.color = 'black';
+    }
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 11:</strong> <code>textarea.value.length</code> counts total characters typed<br>
+                        <strong>Line 13:</strong> Template literal displays "current / max" format<br>
+                        <strong>Line 16:</strong> Compare current length against maximum<br>
+                        <strong>Line 18:</strong> Visual warning when user exceeds limit<br>
+                        <strong>Line 21:</strong> Normal color when within acceptable range<br>
+                        <strong>Enhancement:</strong> Could add <code>maxlength</code> attribute to prevent typing beyond limit<br>
+                        <strong>Note:</strong> This shows count but doesn't prevent excess typing
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Advanced DOM Challenges - Detailed Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q81. Tab navigation system</div>
+                <div class="answer">
+<pre>// Select all tab buttons
+const tabs = document.querySelectorAll('.tab');
+// Select all content sections
+const contents = document.querySelectorAll('.content');
+
+// Add click handler to each tab
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        // Remove 'active' class from all tabs
+        tabs.forEach(t => t.classList.remove('active'));
+        // Remove 'active' class from all content sections
+        contents.forEach(c => c.classList.remove('active'));
+        
+        // Add 'active' to clicked tab
+        tab.classList.add('active');
+        // Get the content ID from tab's data attribute
+        const contentId = tab.dataset.tab;
+        // Show corresponding content section
+        document.getElementById(contentId).classList.add('active');
+    });
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 10:</strong> <code>t</code> represents each tab in the iteration<br>
+                        <strong>Line 10-11:</strong> Clear all active states before setting new one<br>
+                        <strong>Line 14:</strong> Mark clicked tab as active<br>
+                        <strong>Line 16:</strong> <code>dataset.tab</code> reads data-tab attribute from HTML<br>
+                        <strong>Line 18:</strong> <code>getElementById()</code> finds matching content by ID<br>
+                        <strong>HTML structure needed:</strong> &lt;div class="tab" data-tab="content1"&gt;<br>
+                        <strong>CSS needed:</strong> .active class to show/hide content and style tabs
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q82. Accordion menu</div>
+                <div class="answer">
+<pre>// Select all accordion headers
+const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+// Add click handler to each header
+accordionHeaders.forEach(header => {
+    header.addEventListener('click', () => {
+        // Get the content panel next to header
+        const content = header.nextElementSibling;
+        // Check if this accordion is already open
+        const isActive = header.classList.contains('active');
+        
+        // Close ALL accordions first
+        accordionHeaders.forEach(h => {
+            // Remove active state from header
+            h.classList.remove('active');
+            // Hide the content panel
+            h.nextElementSibling.style.display = 'none';
+        });
+        
+        // If clicked accordion wasn't already open
+        if (!isActive) {
+            // Mark header as active
+            header.classList.add('active');
+            // Show the content panel
+            content.style.display = 'block';
+        }
+    });
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 8:</strong> <code>nextElementSibling</code> gets the element immediately after header<br>
+                        <strong>Line 10:</strong> Store current state before closing all<br>
+                        <strong>Line 13-17:</strong> Loop closes all accordions (only one open at a time)<br>
+                        <strong>Line 20:</strong> <code>!isActive</code> means "wasn't open before"<br>
+                        <strong>Line 20-24:</strong> Only reopen if it was previously closed<br>
+                        <strong>Behavior:</strong> Clicking open accordion closes it, clicking closed one opens it<br>
+                        <strong>HTML structure:</strong> Header must be immediately before content element
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q83. Dynamic table with add/delete rows</div>
+                <div class="answer">
+<pre>// Select the table body where rows go
+const table = document.querySelector('table tbody');
+// Select the add button
+const addBtn = document.querySelector('#addRow');
+
+// Add new row when button clicked
+addBtn.addEventListener('click', () => {
+    // Create new table row
+    const row = table.insertRow();
+    // Set HTML content for the row with inputs and delete button
+    row.innerHTML = `
+        <td><input type="text" placeholder="Name"></td>
+        <td><input type="text" placeholder="Email"></td>
+        <td><button class="delete-btn">Delete</button></td>
+    `;
+});
+
+// Use event delegation for delete buttons
+table.addEventListener('click', (e) => {
+    // Check if a delete button was clicked
+    if (e.target.classList.contains('delete-btn')) {
+        // Find and remove the entire row
+        e.target.closest('tr').remove();
+    }
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 9:</strong> <code>insertRow()</code> creates new &lt;tr&gt; and adds to table<br>
+                        <strong>Line 11-14:</strong> Template literal creates three table cells<br>
+                        <strong>Line 11:</strong> Uses innerHTML to set complex HTML structure<br>
+                        <strong>Line 19:</strong> Event delegation on table catches all delete clicks<br>
+                        <strong>Line 21:</strong> Check if click target has delete-btn class<br>
+                        <strong>Line 23:</strong> <code>closest('tr')</code> finds nearest parent row<br>
+                        <strong>Why delegation?</strong> Works for dynamically added rows without individual listeners
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q84. Drag and drop to reorder items</div>
+                <div class="answer">
+<pre>// Select all draggable items
+const items = document.querySelectorAll('.draggable');
+// Variable to store which item is being dragged
+let draggedItem = null;
+
+items.forEach(item => {
+    // When drag starts
+    item.addEventListener('dragstart', () => {
+        // Remember which item is being dragged
+        draggedItem = item;
+        // Add visual feedback class
+        item.classList.add('dragging');
+    });
+    
+    // When drag ends
+    item.addEventListener('dragend', () => {
+        // Remove visual feedback
+        item.classList.remove('dragging');
+    });
+    
+    // When dragged item is over this item
+    item.addEventListener('dragover', (e) => {
+        // Prevent default to allow drop
+        e.preventDefault();
+    });
+    
+    // When item is dropped on this element
+    item.addEventListener('drop', (e) => {
+        // Prevent default browser behavior
+        e.preventDefault();
+        // Don't drop item on itself
+        if (draggedItem !== item) {
+            // Get all items as array
+            const allItems = [...item.parentNode.children];
+            // Find position of dragged item
+            const draggedIndex = allItems.indexOf(draggedItem);
+            // Find position of drop target
+            const targetIndex = allItems.indexOf(item);
+            
+            // If dragging down the list
+            if (draggedIndex < targetIndex) {
+                // Insert after target
+                item.after(draggedItem);
+            } else {
+                // Insert before target
+                item.before(draggedItem);
+            }
+        }
+    });
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 4:</strong> Variable holds reference to currently dragged element<br>
+                        <strong>Line 8:</strong> <code>dragstart</code> fires when user begins dragging<br>
+                        <strong>Line 10:</strong> Store dragged item to access in drop event<br>
+                        <strong>Line 24:</strong> <code>preventDefault()</code> required to enable dropping<br>
+                        <strong>Line 34:</strong> Spread operator converts HTMLCollection to Array<br>
+                        <strong>Line 36-38:</strong> Get numeric positions of both items<br>
+                        <strong>Line 41-46:</strong> Insert in correct position based on drag direction<br>
+                        <strong>HTML needed:</strong> Add draggable="true" attribute to items
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q85. Infinite scrolling</div>
+                <div class="answer">
+<pre>// Track which page of content to load next
+let page = 1;
+// Prevent multiple simultaneous loads
+let loading = false;
+
+// Listen for scroll events
+window.addEventListener('scroll', () => {
+    // Don't trigger if already loading
+    if (loading) return;
+    
+    // Get scroll position info from document
+    const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+    
+    // Check if scrolled near bottom (within 5px)
+    if (scrollTop + clientHeight >= scrollHeight - 5) {
+        loadMoreContent();
+    }
+});
+
+// Function to load more items
+async function loadMoreContent() {
+    // Set loading flag to prevent duplicate requests
+    loading = true;
+    
+    // Simulate fetching data from API
+    const newItems = await fetchItems(page);
+    // Get container to add items to
+    const container = document.querySelector('#content');
+    
+    // Add each new item to page
+    newItems.forEach(item => {
+        const div = document.createElement('div');
+        div.textContent = item;
+        container.appendChild(div);
+    });
+    
+    // Increment page for next load
+    page++;
+    // Allow loading again
+    loading = false;
+}</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 4:</strong> <code>loading</code> flag prevents race conditions<br>
+                        <strong>Line 9:</strong> Early return if already loading<br>
+                        <strong>Line 12:</strong> Destructure scroll properties from documentElement<br>
+                        <strong>Line 12:</strong> <code>scrollTop</code> = pixels scrolled from top<br>
+                        <strong>Line 12:</strong> <code>scrollHeight</code> = total height of content<br>
+                        <strong>Line 12:</strong> <code>clientHeight</code> = visible viewport height<br>
+                        <strong>Line 15:</strong> Math: current position + viewport >= total - threshold<br>
+                        <strong>Line 21:</strong> <code>async</code> allows use of await for promises<br>
+                        <strong>Line 38:</strong> Increment page counter for pagination
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q86. Star rating system</div>
+                <div class="answer">
+<pre>// Select all star elements
+const stars = document.querySelectorAll('.star');
+// Store the selected rating (0 = no rating)
+let rating = 0;
+
+// Add event listeners to each star
+stars.forEach((star, index) => {
+    // When star is clicked
+    star.addEventListener('click', () => {
+        // Set rating to clicked star position (1-5)
+        rating = index + 1;
+        // Update star display
+        updateStars();
+    });
+    
+    // When mouse hovers over star
+    star.addEventListener('mouseenter', () => {
+        // Temporarily highlight up to this star
+        highlightStars(index + 1);
+    });
+});
+
+// Select container to detect mouse leaving
+const container = document.querySelector('.star-rating');
+// When mouse leaves entire rating area
+container.addEventListener('mouseleave', () => {
+    // Return to showing actual rating
+    updateStars();
+});
+
+// Function to highlight stars during hover
+function highlightStars(count) {
+    stars.forEach((star, index) => {
+        // Add highlighted class if index is less than count
+        star.classList.toggle('highlighted', index < count);
+    });
+}
+
+// Function to show permanent rating
+function updateStars() {
+    stars.forEach((star, index) => {
+        // Add active class if this star is part of rating
+        star.classList.toggle('active', index < rating);
+        // Remove any hover highlights
+        star.classList.remove('highlighted');
+    });
+}</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 7:</strong> <code>index</code> is star position (0-4 for 5 stars)<br>
+                        <strong>Line 11:</strong> <code>index + 1</code> converts to 1-5 rating<br>
+                        <strong>Line 17:</strong> <code>mouseenter</code> shows preview on hover<br>
+                        <strong>Line 27:</strong> Mouse leaving resets to actual rating<br>
+                        <strong>Line 35:</strong> <code>toggle(class, condition)</code> adds if true, removes if false<br>
+                        <strong>Line 35:</strong> <code>index < count</code> means highlight stars before current<br>
+                        <strong>Line 43:</strong> <code>index < rating</code> fills stars up to selected rating<br>
+                        <strong>CSS needed:</strong> .active for filled stars, .highlighted for hover preview
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q87. Image carousel/slider</div>
+                <div class="answer">
+<pre>// Select all slide images
+const images = document.querySelectorAll('.slide');
+// Select navigation buttons
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+// Track current slide index
+let currentSlide = 0;
+
+// Function to display specific slide
+function showSlide(n) {
+    // Hide all images first
+    images.forEach(img => img.style.display = 'none');
+    
+    // Handle wraparound at end of slides
+    if (n >= images.length) currentSlide = 0;
+    // Handle wraparound at start of slides
+    if (n < 0) currentSlide = images.length - 1;
+    
+    // Show only the current slide
+    images[currentSlide].style.display = 'block';
+}
+
+// Next button advances slides
+nextBtn.addEventListener('click', () => {
+    // Increment index
+    currentSlide++;
+    // Update display
+    showSlide(currentSlide);
+});
+
+// Previous button goes back
+prevBtn.addEventListener('click', () => {
+    // Decrement index
+    currentSlide--;
+    // Update display
+    showSlide(currentSlide);
+});
+
+// Show first slide on page load
+showSlide(currentSlide);</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 7:</strong> Index starts at 0 for first slide<br>
+                        <strong>Line 12:</strong> Hide all slides before showing one<br>
+                        <strong>Line 15:</strong> If index goes past last slide, wrap to first<br>
+                        <strong>Line 17:</strong> If index goes below 0, wrap to last slide<br>
+                        <strong>Line 20:</strong> <code>currentSlide</code> corrected by if statements above<br>
+                        <strong>Line 26:</strong> Increment happens before showSlide checks bounds<br>
+                        <strong>Line 40:</strong> Initialize by showing first slide<br>
+                        <strong>Enhancement:</strong> Add auto-play with setInterval, indicators, or swipe support
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q88. Autocomplete search</div>
+                <div class="answer">
+<pre>// Select search input field
+const searchInput = document.querySelector('#search');
+// Select suggestions dropdown container
+const suggestions = document.querySelector('#suggestions');
+// Sample data to search through
+const data = ['Apple', 'Banana', 'Orange', 'Mango', 'Pineapple'];
+
+// Update suggestions as user types
+searchInput.addEventListener('input', () => {
+    // Get search value in lowercase
+    const value = searchInput.value.toLowerCase();
+    // Clear previous suggestions
+    suggestions.innerHTML = '';
+    
+    // If search is empty, don't show suggestions
+    if (value.length === 0) return;
+    
+    // Filter data for items containing search term
+    const matches = data.filter(item => 
+        item.toLowerCase().includes(value)
+    );
+    
+    // Create suggestion element for each match
+    matches.forEach(match => {
+        // Create div for suggestion
+        const div = document.createElement('div');
+        // Set suggestion text
+        div.textContent = match;
+        // When suggestion clicked
+        div.addEventListener('click', () => {
+            // Fill input with selected value
+            searchInput.value = match;
+            // Clear suggestions dropdown
+            suggestions.innerHTML = '';
+        });
+        // Add suggestion to dropdown
+        suggestions.appendChild(div);
+    });
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 11:</strong> Convert to lowercase for case-insensitive search<br>
+                        <strong>Line 13:</strong> Clear old suggestions before adding new ones<br>
+                        <strong>Line 16:</strong> Early return prevents showing all items on empty search<br>
+                        <strong>Line 19-21:</strong> <code>filter()</code> returns array of matching items<br>
+                        <strong>Line 20:</strong> <code>includes()</code> checks if item contains search term<br>
+                        <strong>Line 32:</strong> Clicking suggestion fills input<br>
+                        <strong>Line 34:</strong> Hide suggestions after selection<br>
+                        <strong>Enhancement:</strong> Add keyboard navigation, highlight matching text, API integration
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q89. Sortable table</div>
+                <div class="answer">
+<pre>// Select all sortable column headers
+const headers = document.querySelectorAll('th[data-sort]');
+
+headers.forEach(header => {
+    header.addEventListener('click', () => {
+        // Get column index to sort
+        const column = header.dataset.sort;
+        // Find the table containing this header
+        const table = header.closest('table');
+        // Get table body
+        const tbody = table.querySelector('tbody');
+        // Get all rows as array
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        // Check current sort direction
+        const isAscending = header.classList.contains('asc');
+        
+        // Remove sort indicators from all headers
+        headers.forEach(h => h.classList.remove('asc', 'desc'));
+        
+        // Sort the rows array
+        rows.sort((a, b) => {
+            // Get cell values from column index
+            const aValue = a.children[column].textContent;
+            const bValue = b.children[column].textContent;
+            
+            // Check if values are numbers
+            if (!isNaN(aValue) && !isNaN(bValue)) {
+                // Numeric sort
+                return isAscending ? bValue - aValue : aValue - bValue;
+            }
+            
+            // Alphabetic sort
+            return isAscending ? 
+                bValue.localeCompare(aValue) : 
+                aValue.localeCompare(bValue);
+        });
+        
+        // Toggle sort direction for next click
+        header.classList.toggle('asc', !isAscending);
+        header.classList.toggle('desc', isAscending);
+        
+        // Re-append rows in sorted order
+        rows.forEach(row => tbody.appendChild(row));
+    });
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 7:</strong> <code>dataset.sort</code> reads data-sort attribute (column index)<br>
+                        <strong>Line 9:</strong> <code>closest('table')</code> finds nearest ancestor table<br>
+                        <strong>Line 13:</strong> Convert NodeList to Array for using .sort()<br>
+                        <strong>Line 15:</strong> Check if currently sorting ascending<br>
+                        <strong>Line 21:</strong> <code>sort()</code> with comparator function<br>
+                        <strong>Line 23-24:</strong> <code>children[column]</code> gets cell at column index<br>
+                        <strong>Line 27:</strong> <code>!isNaN()</code> checks if value is numeric<br>
+                        <strong>Line 33:</strong> <code>localeCompare()</code> for alphabetical comparison<br>
+                        <strong>Line 42:</strong> <code>appendChild()</code> moves rows to sorted positions
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q90. Color picker</div>
+                <div class="answer">
+<pre>// Select color input
+const colorPicker = document.querySelector('#colorPicker');
+// Select div to change color
+const targetDiv = document.querySelector('#colorBox');
+// Select element to display hex value
+const colorDisplay = document.querySelector('#colorValue');
+
+// Update color in real-time as user picks
+colorPicker.addEventListener('input', (e) => {
+    // Get selected color value (hex format)
+    const color = e.target.value;
+    // Apply color to div background
+    targetDiv.style.backgroundColor = color;
+    // Display hex value to user
+    colorDisplay.textContent = color;
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 9:</strong> <code>input</code> event fires continuously while selecting color<br>
+                        <strong>Line 11:</strong> <code>e.target.value</code> gets selected color as hex (#RRGGBB)<br>
+                        <strong>Line 13:</strong> Apply color to div's background<br>
+                        <strong>Line 15:</strong> Show hex code to user for reference<br>
+                        <strong>HTML needed:</strong> &lt;input type="color"&gt; for color picker<br>
+                        <strong>Alternative:</strong> Use 'change' event for update only when selection finalized
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q91. Countdown timer</div>
+                <div class="answer">
+<pre>// Time remaining in seconds
+let timeLeft = 60;
+// ID of the timer interval (null when not running)
+let timerId = null;
+// Select display element
+const display = document.querySelector('#timer');
+// Select control buttons
+const startBtn = document.querySelector('#start');
+const pauseBtn = document.querySelector('#pause');
+const resetBtn = document.querySelector('#reset');
+
+// Function to format and show time
+function updateDisplay() {
+    // Calculate minutes from seconds
+    const minutes = Math.floor(timeLeft / 60);
+    // Calculate remaining seconds
+    const seconds = timeLeft % 60;
+    // Format as MM:SS with leading zeros
+    display.textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+// Start countdown
+startBtn.addEventListener('click', () => {
+    // Don't start if already running
+    if (timerId) return;
+    // Run every 1000ms (1 second)
+    timerId = setInterval(() => {
+        // Decrease time by 1 second
+        timeLeft--;
+        // Update display
+        updateDisplay();
+        // Check if time's up
+        if (timeLeft === 0) {
+            // Stop the timer
+            clearInterval(timerId);
+            timerId = null;
+            alert('Time is up!');
+        }
+    }, 1000);
+});
+
+// Pause timer
+pauseBtn.addEventListener('click', () => {
+    // Stop the interval
+    clearInterval(timerId);
+    // Clear ID so start button works again
+    timerId = null;
+});
+
+// Reset timer
+resetBtn.addEventListener('click', () => {
+    // Stop timer if running
+    clearInterval(timerId);
+    timerId = null;
+    // Reset to original time
+    timeLeft = 60;
+    // Update display
+    updateDisplay();
+});
+
+// Show initial time on load
+updateDisplay();</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 4:</strong> <code>timerId</code> stores interval ID, null when stopped<br>
+                        <strong>Line 16:</strong> <code>Math.floor()</code> rounds down to get whole minutes<br>
+                        <strong>Line 18:</strong> Modulo (%) gets remainder = seconds part<br>
+                        <strong>Line 21:</strong> <code>padStart(2, '0')</code> adds leading zero if single digit<br>
+                        <strong>Line 27:</strong> Check prevents multiple timers running<br>
+                        <strong>Line 29:</strong> <code>setInterval()</code> runs function repeatedly every 1000ms<br>
+                        <strong>Line 37:</strong> <code>clearInterval()</code> stops the repeated execution<br>
+                        <strong>Line 63:</strong> Initial call shows "01:00" before starting
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q92. Password strength indicator</div>
+                <div class="answer">
+<pre>// Select password input
+const passwordInput = document.querySelector('#password');
+// Select strength bar element
+const strengthBar = document.querySelector('.strength-bar');
+// Select strength text label
+const strengthText = document.querySelector('.strength-text');
+
+// Check strength on every keystroke
+passwordInput.addEventListener('input', () => {
+    // Get current password
+    const password = passwordInput.value;
+    // Initialize strength score
+    let strength = 0;
+    
+    // Award points for length
+    if (password.length >= 8) strength++;   // +1 for 8+ chars
+    if (password.length >= 12) strength++;  // +1 for 12+ chars
+    
+    // Award points for character variety
+    if (/[a-z]/.test(password)) strength++; // +1 for lowercase
+    if (/[A-Z]/.test(password)) strength++; // +1 for uppercase
+    if (/[0-9]/.test(password)) strength++; // +1 for numbers
+    if (/[^a-zA-Z0-9]/.test(password)) strength++; // +1 for special chars
+    
+    // Calculate percentage (max 6 points)
+    const percentage = (strength / 6) * 100;
+    // Update bar width
+    strengthBar.style.width = percentage + '%';
+    
+    // Determine strength level and update UI
+    if (strength <= 2) {
+        strengthBar.className = 'strength-bar weak';
+        strengthText.textContent = 'Weak';
+    } else if (strength <= 4) {
+        strengthBar.className = 'strength-bar medium';
+        strengthText.textContent = 'Medium';
+    } else {
+        strengthBar.className = 'strength-bar strong';
+        strengthText.textContent = 'Strong';
+    }
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 13:</strong> Start at 0 and increment for each criterion met<br>
+                        <strong>Line 16-17:</strong> Two length checks allow 2 possible points<br>
+                        <strong>Line 20:</strong> <code>/[a-z]/</code> regex checks for lowercase letters<br>
+                        <strong>Line 21:</strong> <code>/[A-Z]/</code> checks for uppercase letters<br>
+                        <strong>Line 22:</strong> <code>/[0-9]/</code> checks for digits<br>
+                        <strong>Line 23:</strong> <code>/[^a-zA-Z0-9]/</code> checks for special characters (^= NOT)<br>
+                        <strong>Line 26:</strong> Convert 0-6 score to 0-100% for visual bar<br>
+                        <strong>Line 31:</strong> Replace entire className to change color<br>
+                        <strong>CSS needed:</strong> .weak (red), .medium (yellow), .strong (green)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q93. Multi-step form</div>
+                <div class="answer">
+<pre>// Select all step containers
+const steps = document.querySelectorAll('.step');
+// Select all next buttons
+const nextBtns = document.querySelectorAll('.next-btn');
+// Select all previous buttons
+const prevBtns = document.querySelectorAll('.prev-btn');
+// Track which step user is on
+let currentStep = 0;
+
+// Function to display specific step
+function showStep(n) {
+    // Hide all steps first
+    steps.forEach(step => step.classList.remove('active'));
+    // Show only the requested step
+    steps[n].classList.add('active');
+}
+
+// Handle next button clicks
+nextBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Get current step element
+        const currentStepElement = steps[currentStep];
+        // Find all required inputs in this step
+        const inputs = currentStepElement.querySelectorAll('input[required]');
+        // Assume valid until proven otherwise
+        let valid = true;
+        
+        // Check each required field
+        inputs.forEach(input => {
+            // If field is empty
+            if (!input.value.trim()) {
+                // Mark as error
+                input.classList.add('error');
+                // Set valid flag to false
+                valid = false;
+            } else {
+                // Remove error styling if valid
+                input.classList.remove('error');
+            }
+        });
+        
+        // Only proceed if all fields valid and not last step
+        if (valid && currentStep < steps.length - 1) {
+            // Move to next step
+            currentStep++;
+            // Update display
+            showStep(currentStep);
+        }
+    });
+});
+
+// Handle previous button clicks
+prevBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Only go back if not on first step
+        if (currentStep > 0) {
+            // Move to previous step
+            currentStep--;
+            // Update display
+            showStep(currentStep);
+        }
+    });
+});
+
+// Show first step on page load
+showStep(currentStep);</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 24:</strong> <code>querySelectorAll('[required]')</code> finds inputs with required attribute<br>
+                        <strong>Line 26:</strong> Innocent until proven guilty approach<br>
+                        <strong>Line 30:</strong> <code>trim()</code> removes spaces, prevents "   " passing as valid<br>
+                        <strong>Line 32:</strong> Add CSS class for visual error indication (red border)<br>
+                        <strong>Line 34:</strong> Mark as invalid so step won't advance<br>
+                        <strong>Line 41:</strong> Check both validation AND not last step<br>
+                        <strong>Line 43:</strong> Increment step counter<br>
+                        <strong>Line 53:</strong> Check not first step before going back<br>
+                        <strong>Enhancement:</strong> Could add progress bar, step numbers, or form data persistence
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q94. Sticky navigation bar</div>
+                <div class="answer">
+<pre>// Select the navigation bar
+const navbar = document.querySelector('.navbar');
+// Get navbar's initial position from top
+const navbarOffset = navbar.offsetTop;
+
+// Listen for scroll events
+window.addEventListener('scroll', () => {
+    // Check if scrolled past navbar's original position
+    if (window.pageYOffset >= navbarOffset) {
+        // Make navbar stick to top
+        navbar.classList.add('sticky');
+        // Add padding to prevent content jump
+        document.body.style.paddingTop = navbar.offsetHeight + 'px';
+    } else {
+        // Return navbar to normal flow
+        navbar.classList.remove('sticky');
+        // Remove extra padding
+        document.body.style.paddingTop = '0';
+    }
+});
+
+// CSS needed:
+// .sticky {
+//     position: fixed;
+//     top: 0;
+//     width: 100%;
+//     z-index: 100;
+// }</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 4:</strong> <code>offsetTop</code> gets element's distance from page top<br>
+                        <strong>Line 4:</strong> Measured once before scrolling starts<br>
+                        <strong>Line 9:</strong> <code>window.pageYOffset</code> is how far page has scrolled<br>
+                        <strong>Line 9:</strong> Compare scroll position to navbar's original position<br>
+                        <strong>Line 11:</strong> Add sticky class which sets position:fixed in CSS<br>
+                        <strong>Line 13:</strong> <code>offsetHeight</code> gets navbar's height in pixels<br>
+                        <strong>Line 13:</strong> Add padding to prevent content jumping when navbar goes fixed<br>
+                        <strong>Why padding?</strong> Fixed elements leave document flow, padding fills the gap<br>
+                        <strong>Line 18:</strong> Reset to 0 when scrolling back up
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q95. Toast notification system</div>
+                <div class="answer">
+<pre>// Main function to show notifications
+function showNotification(message, type = 'info', duration = 3000) {
+    // Get or create notification container
+    const container = document.querySelector('.notification-container') || 
+        createContainer();
+    
+    // Create notification element
+    const notification = document.createElement('div');
+    // Set classes for styling (notification + type)
+    notification.className = `notification ${type}`;
+    // Set message text
+    notification.textContent = message;
+    
+    // Create close button
+    const closeBtn = document.createElement('span');
+    // Set class for styling
+    closeBtn.className = 'close-btn';
+    // Set × symbol
+    closeBtn.textContent = '×';
+    // Close notification when clicked
+    closeBtn.addEventListener('click', () => {
+        removeNotification(notification);
+    });
+    
+    // Add close button to notification
+    notification.appendChild(closeBtn);
+    // Add notification to container (shows on screen)
+    container.appendChild(notification);
+    
+    // Auto-dismiss after specified duration
+    setTimeout(() => {
+        removeNotification(notification);
+    }, duration);
+}
+
+// Function to remove notification with animation
+function removeNotification(notification) {
+    // Add fade-out animation class
+    notification.classList.add('fade-out');
+    // Wait for animation to complete (300ms)
+    setTimeout(() => notification.remove(), 300);
+}
+
+// Function to create container on first use
+function createContainer() {
+    // Create container div
+    const container = document.createElement('div');
+    // Set class for positioning
+    container.className = 'notification-container';
+    // Add to page
+    document.body.appendChild(container);
+    // Return reference for use
+    return container;
+}
+
+// Usage examples:
+// showNotification('Success!', 'success');
+// showNotification('Error occurred', 'error', 5000);</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2:</strong> Default parameters: type='info', duration=3000ms<br>
+                        <strong>Line 4:</strong> <code>||</code> operator: use existing or create new container<br>
+                        <strong>Line 10:</strong> Template literal combines base class + type class<br>
+                        <strong>Line 18:</strong> Unicode × character for close button<br>
+                        <strong>Line 20-22:</strong> Arrow function for click handler<br>
+                        <strong>Line 30:</strong> <code>setTimeout()</code> delays removal for auto-dismiss<br>
+                        <strong>Line 37:</strong> Add class that triggers CSS fade animation<br>
+                        <strong>Line 39:</strong> Remove from DOM after animation completes<br>
+                        <strong>CSS needed:</strong> Container positioning, notification styles, fade-out animation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q96. Responsive sidebar toggle</div>
+                <div class="answer">
+<pre>// Select toggle button
+const toggleBtn = document.querySelector('#sidebarToggle');
+// Select sidebar element
+const sidebar = document.querySelector('.sidebar');
+// Select overlay backdrop
+const overlay = document.querySelector('.overlay');
+
+// Toggle sidebar when button clicked
+toggleBtn.addEventListener('click', () => {
+    // Open/close sidebar
+    sidebar.classList.toggle('open');
+    // Show/hide dark overlay
+    overlay.classList.toggle('active');
+    // Prevent body scrolling when sidebar open
+    document.body.classList.toggle('no-scroll');
+});
+
+// Close sidebar when clicking overlay
+overlay.addEventListener('click', () => {
+    // Close sidebar
+    sidebar.classList.remove('open');
+    // Hide overlay
+    overlay.classList.remove('active');
+    // Re-enable body scrolling
+    document.body.classList.remove('no-scroll');
+});
+
+// Close sidebar on ESC key
+document.addEventListener('keydown', (e) => {
+    // Check if ESC pressed AND sidebar is open
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+        // Close sidebar
+        sidebar.classList.remove('open');
+        // Hide overlay
+        overlay.classList.remove('active');
+        // Re-enable scrolling
+        document.body.classList.remove('no-scroll');
+    }
+});</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 11:</strong> <code>toggle('open')</code> adds/removes class for slide-in effect<br>
+                        <strong>Line 13:</strong> Overlay provides dark background when sidebar open<br>
+                        <strong>Line 15:</strong> Prevent page scrolling while sidebar is open<br>
+                        <strong>Line 19:</strong> Click anywhere on overlay closes sidebar<br>
+                        <strong>Line 21-25:</strong> Reverse all the open actions to close<br>
+                        <strong>Line 29:</strong> Listen for keyboard events on entire document<br>
+                        <strong>Line 31:</strong> <code>e.key === 'Escape'</code> detects ESC key<br>
+                        <strong>Line 31:</strong> <code>&&</code> ensures sidebar is actually open before closing<br>
+                        <strong>CSS needed:</strong> Sidebar transform, overlay opacity, no-scroll overflow:hidden
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q97. Lazy loading images</div>
+                <div class="answer">
+<pre>// Select all images with data-src attribute
+const images = document.querySelectorAll('img[data-src]');
+
+// Create Intersection Observer
+const imageObserver = new IntersectionObserver((entries, observer) => {
+    // Loop through all observed elements that changed
+    entries.forEach(entry => {
+        // Check if element is visible in viewport
+        if (entry.isIntersecting) {
+            // Get the image element
+            const img = entry.target;
+            // Replace src with data-src (loads image)
+            img.src = img.dataset.src;
+            // Add loaded class for styling
+            img.classList.add('loaded');
+            // Stop observing this image (already loaded)
+            observer.unobserve(img);
+        }
+    });
+}, {
+    // Start loading 50px before image enters viewport
+    rootMargin: '50px'
+});
+
+// Start observing each image
+images.forEach(img => imageObserver.observe(img));
+
+// HTML needed:
+// <img data-src="actual-image.jpg" src="placeholder.jpg" alt="Description"></pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 2:</strong> <code>[data-src]</code> finds images with data-src attribute<br>
+                        <strong>Line 5:</strong> <code>IntersectionObserver</code> watches when elements enter viewport<br>
+                        <strong>Line 5:</strong> <code>entries</code> is array of observed element states<br>
+                        <strong>Line 5:</strong> <code>observer</code> is reference to the observer itself<br>
+                        <strong>Line 9:</strong> <code>isIntersecting</code> is true when element is visible<br>
+                        <strong>Line 11:</strong> <code>entry.target</code> is the img element that entered viewport<br>
+                        <strong>Line 13:</strong> Setting <code>src</code> triggers image download<br>
+                        <strong>Line 17:</strong> <code>unobserve()</code> stops watching (performance optimization)<br>
+                        <strong>Line 21:</strong> <code>rootMargin</code> loads images slightly before visible<br>
+                        <strong>Benefits:</strong> Faster page load, saves bandwidth, better performance
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q98. Simple calculator</div>
+                <div class="answer">
+<pre>// Select display screen
+const display = document.querySelector('.display');
+// Select all calculator buttons
+const buttons = document.querySelectorAll('.btn');
+// Current number being entered
+let currentInput = '0';
+// Previously entered number
+let previousInput = '';
+// Selected operation (+, -, *, /)
+let operation = null;
+
+// Add click handler to each button
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        // Get button value from data attribute
+        const value = button.dataset.value;
+        
+        // Handle number buttons and decimal point
+        if (value >= '0' && value <= '9' || value === '.') {
+            // Replace initial 0 with first digit
+            if (currentInput === '0') {
+                currentInput = value;
+            } else {
+                // Append digit to current number
+                currentInput += value;
+            }
+        } 
+        // Handle operation buttons
+        else if (['+', '-', '*', '/'].includes(value)) {
+            // If there's a pending calculation
+            if (previousInput && operation) {
+                calculate();
+            }
+            // Store current number
+            previousInput = currentInput;
+            // Reset for next number
+            currentInput = '0';
+            // Store selected operation
+            operation = value;
+        } 
+        // Handle equals button
+        else if (value === '=') {
+            calculate();
+            // Clear operation
+            operation = null;
+            // Clear previous input
+            previousInput = '';
+        } 
+        // Handle clear button
+        else if (value === 'C') {
+            // Reset current input
+            currentInput = '0';
+            // Clear previous input
+            previousInput = '';
+            // Clear operation
+            operation = null;
+        }
+        
+        // Update display with current value
+        display.textContent = currentInput;
+    });
+});
+
+// Function to perform calculation
+function calculate() {
+    // Convert strings to numbers
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+    
+    // Perform operation based on operator
+    switch(operation) {
+        case '+': 
+            currentInput = (prev + current).toString(); 
+            break;
+        case '-': 
+            currentInput = (prev - current).toString(); 
+            break;
+        case '*': 
+            currentInput = (prev * current).toString(); 
+            break;
+        case '/': 
+            currentInput = (prev / current).toString(); 
+            break;
+    }
+}</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 6:</strong> Stores number currently being typed<br>
+                        <strong>Line 8:</strong> Stores first number in calculation<br>
+                        <strong>Line 10:</strong> Stores which math operation to perform<br>
+                        <strong>Line 16:</strong> <code>dataset.value</code> reads data-value attribute from button<br>
+                        <strong>Line 19:</strong> Check if value is digit (0-9) or decimal point<br>
+                        <strong>Line 21:</strong> Replace default '0' with first digit entered<br>
+                        <strong>Line 24:</strong> Concatenate subsequent digits<br>
+                        <strong>Line 29:</strong> <code>includes()</code> checks if value is an operator<br>
+                        <strong>Line 31:</strong> Calculate any pending operation first (chain calculations)<br>
+                        <strong>Line 64:</strong> <code>parseFloat()</code> converts string to decimal number<br>
+                        <strong>Line 68:</strong> <code>switch</code> selects which math to perform<br>
+                        <strong>Line 70:</strong> <code>.toString()</code> converts result back to string for display
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q99. Scroll progress bar</div>
+                <div class="answer">
+<pre>// Select progress bar element
+const progressBar = document.querySelector('.progress-bar');
+
+// Update progress bar on scroll
+window.addEventListener('scroll', () => {
+    // Calculate total scrollable height
+    // Total document height minus visible viewport height
+    const windowHeight = document.documentElement.scrollHeight - 
+                         document.documentElement.clientHeight;
+    // Calculate percentage scrolled
+    // Current scroll position / total scrollable height * 100
+    const scrolled = (window.pageYOffset / windowHeight) * 100;
+    
+    // Update progress bar width
+    progressBar.style.width = scrolled + '%';
+});
+
+// CSS needed:
+// .progress-bar {
+//     position: fixed;    /* Stay at top while scrolling */
+//     top: 0;            /* Stick to top edge */
+//     left: 0;           /* Start from left edge */
+//     height: 4px;       /* Thin bar */
+//     background: #007bff; /* Blue color */
+//     z-index: 9999;     /* Above all content */
+//     transition: width 0.1s; /* Smooth animation */
+// }</pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 8:</strong> <code>scrollHeight</code> is total document height including hidden parts<br>
+                        <strong>Line 9:</strong> <code>clientHeight</code> is visible viewport height<br>
+                        <strong>Line 8-9:</strong> Subtract to get scrollable height (not including what's already visible)<br>
+                        <strong>Line 12:</strong> <code>window.pageYOffset</code> is pixels scrolled from top<br>
+                        <strong>Line 12:</strong> Divide by total and multiply by 100 for percentage<br>
+                        <strong>Line 15:</strong> Set width to percentage (0% at top, 100% at bottom)<br>
+                        <strong>Why fixed position?</strong> Bar stays visible while scrolling<br>
+                        <strong>Performance note:</strong> Scroll events fire frequently, consider throttling
+                    </div>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q100. Custom context menu</div>
+                <div class="answer">
+<pre>// Select custom context menu
+const contextMenu = document.querySelector('.context-menu');
+
+// Prevent default context menu and show custom one
+document.addEventListener('contextmenu', (e) => {
+    // Prevent browser's default context menu
+    e.preventDefault();
+    
+    // Get mouse position from event
+    const { clientX: mouseX, clientY: mouseY } = e;
+    
+    // Position menu at mouse location
+    contextMenu.style.top = `${mouseY}px`;
+    contextMenu.style.left = `${mouseX}px`;
+    // Show the menu
+    contextMenu.classList.add('active');
+});
+
+// Close menu on regular click
+document.addEventListener('click', () => {
+    // Hide context menu
+    contextMenu.classList.remove('active');
+});
+
+// Handle menu item actions
+const menuItems = contextMenu.querySelectorAll('.menu-item');
+menuItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+        // Prevent click from bubbling to document
+        e.stopPropagation();
+        // Get action from data attribute
+        const action = item.dataset.action;
+        // Log which action was selected
+        console.log(`Action: ${action}`);
+        // Hide menu after selection
+        contextMenu.classList.remove('active');
+    });
+});
+
+// HTML structure needed:
+// <div class="context-menu">
+//     <div class="menu-item" data-action="copy">Copy</div>
+//     <div class="menu-item" data-action="paste">Paste</div>
+//     <div class="menu-item" data-action="delete">Delete</div>
+// </div></pre>
+                    <div class="explanation">
+                        <div class="explanation-title">Line-by-Line Explanation:</div>
+                        <strong>Line 5:</strong> <code>contextmenu</code> event fires on right-click<br>
+                        <strong>Line 7:</strong> <code>preventDefault()</code> stops browser's default menu from appearing<br>
+                        <strong>Line 10:</strong> Destructure mouse coordinates from event object<br>
+                        <strong>Line 10:</strong> <code>clientX/Y</code> are cursor positions relative to viewport<br>
+                        <strong>Line 13-14:</strong> Position menu exactly where user right-clicked<br>
+                        <strong>Line 16:</strong> Make menu visible with CSS class<br>
+                        <strong>Line 20:</strong> Regular click anywhere closes menu<br>
+                        <strong>Line 30:</strong> <code>stopPropagation()</code> prevents menu from closing on item click<br>
+                        <strong>Line 32:</strong> Read action from data-action attribute<br>
+                        <strong>CSS needed:</strong> position:absolute, initially hidden, z-index high
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; padding: 30px; border-top: 2px solid #4CAF50;">
+            <h3 style="color: #4CAF50; margin-bottom: 10px;">🎉 End of Detailed Answer Key</h3>
+            <p style="color: #666; line-height: 1.8;">
+                You now have complete line-by-line explanations for all DOM manipulation questions!<br>
+                Practice these examples to master JavaScript and DOM programming.<br>
+                <strong>Good luck with your interviews!</strong>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

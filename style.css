@@ -54,3 +54,100 @@
   .dropdown-menu.show {
     display: block;
   }
+  .char-count {
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.content {
+  display: none;
+}
+.content.active {
+  display: block;
+}
+
+.tab.active {
+  background-color: #007BFF;
+  color: white;
+}
+.tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  border: 1px solid #007BFF;
+  margin-right: 5px;
+  background-color: white;
+  color: #007BFF;
+}
+.accordion-content {
+  display: none;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-top: none;
+}
+
+.accordion-header {
+  background-color: #f1f1f1;
+  padding: 10px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+}
+
+.accordion-header.active {
+  background-color: #ddd;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+.delete-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.draggable {
+  padding: 10px;
+  margin: 5px;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  cursor: move;
+}
+
+.dragging {
+  opacity: 0.5;
+
+}
+ content div {
+            padding: 20px;
+            border: 1px solid #ccc;
+            margin: 10px;
+        }
+
+
+.star-rating {
+  display: inline-block;
+}
+
+.star {
+  font-size: 50px;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.star.highlighted {
+  color: orange;
+}
+
+.star.active {
+  color: gold;
+}
+      

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basic Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #f7df1e;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 36px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        
+        h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            border-left: 4px solid #f7df1e;
+            padding-left: 15px;
+            background: #fffbea;
+            padding: 12px 15px;
+        }
+        
+        .difficulty {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 10px;
+            text-transform: uppercase;
+        }
+        
+        .easy {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 5px;
+            border-left: 3px solid #f7df1e;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .question-text {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #f7df1e;
+            color: #333;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #e5cd1e;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 40px;
+            }
+            
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <button class="download-btn" onclick="window.print()">📄 Download PDF</button> -->
+    
+    <div class="container">
+        <div class="header">
+            <h1>JavaScript Interview Questions</h1>
+            <p class="subtitle">Comprehensive Guide - From Basics to Advanced</p>
+        </div>
+        
+        <div class="section">
+            <h2>Fundamentals <span class="difficulty easy">Easy</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q1.</div>
+                <div class="question-text">What are the different data types in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q2.</div>
+                <div class="question-text">Explain the difference between <code>var</code>, <code>let</code>, and <code>const</code>.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q3.</div>
+                <div class="question-text">What is the difference between <code>==</code> and <code>===</code> operators?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q4.</div>
+                <div class="question-text">What is the difference between <code>null</code> and <code>undefined</code>?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q5.</div>
+                <div class="question-text">What are truthy and falsy values in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q6.</div>
+                <div class="question-text">What is type coercion in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q7.</div>
+                <div class="question-text">How do you check the type of a variable in JavaScript?</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Functions <span class="difficulty easy">Easy</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q8.</div>
+                <div class="question-text">What are the different ways to define a function in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q9.</div>
+                <div class="question-text">What are arrow functions and how are they different from regular functions?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q10.</div>
+                <div class="question-text">What are default parameters in functions?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q11.</div>
+                <div class="question-text">What is the rest parameter (<code>...args</code>)?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q12.</div>
+                <div class="question-text">Explain the concept of callback functions.</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Scope & Hoisting <span class="difficulty medium">Medium</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q13.</div>
+                <div class="question-text">What is hoisting in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q14.</div>
+                <div class="question-text">Explain the difference between function scope and block scope.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q15.</div>
+                <div class="question-text">What is the Temporal Dead Zone (TDZ)?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q16.</div>
+                <div class="question-text">What is lexical scoping?</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Closures <span class="difficulty medium">Medium</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q17.</div>
+                <div class="question-text">What is a closure in JavaScript? Provide an example.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q18.</div>
+                <div class="question-text">What are the practical uses of closures?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q19.</div>
+                <div class="question-text">How do closures help in data privacy?</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>The 'this' Keyword <span class="difficulty medium">Medium</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q20.</div>
+                <div class="question-text">What is the <code>this</code> keyword in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q21.</div>
+                <div class="question-text">How does the value of <code>this</code> change in different contexts?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q22.</div>
+                <div class="question-text">What is the difference between <code>call()</code>, <code>apply()</code>, and <code>bind()</code>?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q23.</div>
+                <div class="question-text">How does <code>this</code> behave in arrow functions?</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Objects & Arrays <span class="difficulty easy">Easy</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q24.</div>
+                <div class="question-text">How do you create objects in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q25.</div>
+                <div class="question-text">What is object destructuring?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q26.</div>
+                <div class="question-text">What is array destructuring?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q27.</div>
+                <div class="question-text">What is the spread operator (<code>...</code>)?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q28.</div>
+                <div class="question-text">Explain common array methods: <code>map()</code>, <code>filter()</code>, <code>reduce()</code>, <code>forEach()</code>.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q29.</div>
+                <div class="question-text">What is the difference between <code>map()</code> and <code>forEach()</code>?</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Prototypes & Inheritance <span class="difficulty medium">Medium</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q30.</div>
+                <div class="question-text">What is the prototype chain in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q31.</div>
+                <div class="question-text">How does prototypal inheritance work?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q32.</div>
+                <div class="question-text">What is the difference between <code>__proto__</code> and <code>prototype</code>?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q33.</div>
+                <div class="question-text">Explain ES6 classes and how they relate to prototypes.</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Asynchronous JavaScript <span class="difficulty medium">Medium</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q34.</div>
+                <div class="question-text">What is the event loop in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q35.</div>
+                <div class="question-text">What are Promises? Explain their three states.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q36.</div>
+                <div class="question-text">What is callback hell and how can you avoid it?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q37.</div>
+                <div class="question-text">Explain <code>async</code> and <code>await</code>.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q38.</div>
+                <div class="question-text">What is the difference between <code>Promise.all()</code>, <code>Promise.race()</code>, and <code>Promise.allSettled()</code>?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q39.</div>
+                <div class="question-text">What are <code>setTimeout()</code> and <code>setInterval()</code>?</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>ES6+ Features <span class="difficulty medium">Medium</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q40.</div>
+                <div class="question-text">What is template literal and string interpolation?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q41.</div>
+                <div class="question-text">What are modules in JavaScript? Explain <code>import</code> and <code>export</code>.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q42.</div>
+                <div class="question-text">What are Sets and Maps in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q43.</div>
+                <div class="question-text">What are Symbols in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q44.</div>
+                <div class="question-text">What are generators and iterators?</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Advanced Concepts <span class="difficulty hard">Hard</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q45.</div>
+                <div class="question-text">What is currying in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q46.</div>
+                <div class="question-text">What is memoization and how do you implement it?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q47.</div>
+                <div class="question-text">What is debouncing and throttling? When would you use each?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q48.</div>
+                <div class="question-text">Explain deep copy vs shallow copy. How do you perform each?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q49.</div>
+                <div class="question-text">What is the difference between synchronous and asynchronous code?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q50.</div>
+                <div class="question-text">What is event delegation and why is it useful?</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Common Pitfalls & Best Practices <span class="difficulty medium">Medium</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q51.</div>
+                <div class="question-text">What is strict mode in JavaScript and why should you use it?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q52.</div>
+                <div class="question-text">What are some common JavaScript mistakes to avoid?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q53.</div>
+                <div class="question-text">How do you handle errors in JavaScript?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q54.</div>
+                <div class="question-text">What is the difference between <code>for...in</code> and <code>for...of</code> loops?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q55.</div>
+                <div class="question-text">What are JavaScript design patterns? Name a few common ones.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>DOM Theory Questions <span class="difficulty easy">Easy</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q56.</div>
+                <div class="question-text">What is the DOM (Document Object Model)?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q57.</div>
+                <div class="question-text">What are the different methods to select elements in the DOM?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q58.</div>
+                <div class="question-text">Explain the difference between <code>innerHTML</code>, <code>innerText</code>, and <code>textContent</code>.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q59.</div>
+                <div class="question-text">What is event bubbling and event capturing?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q60.</div>
+                <div class="question-text">What is the difference between <code>addEventListener()</code> and <code>onclick</code>?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q61.</div>
+                <div class="question-text">What is event delegation?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q62.</div>
+                <div class="question-text">How do you prevent default behavior of an event?</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>DOM Logic-Based Questions <span class="difficulty medium">Medium</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q63.</div>
+                <div class="question-text">Write code to change the background color of all paragraphs to yellow when a button is clicked.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q64.</div>
+                <div class="question-text">How would you create a new <code>&lt;div&gt;</code> element, add a class to it, set its text content, and append it to the body?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q65.</div>
+                <div class="question-text">Write code to toggle a CSS class on an element when clicked.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q66.</div>
+                <div class="question-text">How would you remove all child elements from a parent element?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q67.</div>
+                <div class="question-text">Write code to count the number of <code>&lt;li&gt;</code> elements in a <code>&lt;ul&gt;</code> list.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q68.</div>
+                <div class="question-text">How would you get all elements with a specific class and change their text color to red?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q69.</div>
+                <div class="question-text">Write code to add a click event listener to multiple buttons using event delegation.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q70.</div>
+                <div class="question-text">How would you create a simple form validator that checks if an input field is empty?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q71.</div>
+                <div class="question-text">Write code to show/hide a dropdown menu when clicking a button.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q72.</div>
+                <div class="question-text">How would you change an image source when hovering over it?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q73.</div>
+                <div class="question-text">Write code to disable a submit button until all required fields are filled.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q74.</div>
+                <div class="question-text">How would you get the value from an input field and display it in a paragraph?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q75.</div>
+                <div class="question-text">Write code to add a new item to a to-do list when the user presses Enter.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q76.</div>
+                <div class="question-text">How would you clone an element and append it to a different parent?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q77.</div>
+                <div class="question-text">Write code to highlight all links on a page when the user presses a specific key.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q78.</div>
+                <div class="question-text">How would you create a modal/popup that opens on button click and closes when clicking outside?</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q79.</div>
+                <div class="question-text">Write code to filter a list of items based on user input in a search box.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q80.</div>
+                <div class="question-text">How would you implement a character counter for a textarea that updates in real-time?</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Advanced DOM Challenges <span class="difficulty hard">Hard</span></h2>
+            
+            <div class="question">
+                <div class="question-number">Q81.</div>
+                <div class="question-text">Create a tab navigation system that switches between different content sections.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q82.</div>
+                <div class="question-text">Implement a simple accordion menu where clicking a header toggles the content visibility.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q83.</div>
+                <div class="question-text">Build a dynamic table that allows users to add and delete rows.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q84.</div>
+                <div class="question-text">Create a drag-and-drop interface to reorder list items.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q85.</div>
+                <div class="question-text">Implement infinite scrolling that loads more content when reaching the bottom of the page.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q86.</div>
+                <div class="question-text">Build a star rating system where users can click to select a rating.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q87.</div>
+                <div class="question-text">Create an image slider/carousel with previous and next buttons.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q88.</div>
+                <div class="question-text">Implement a search autocomplete feature that shows suggestions as the user types.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q89.</div>
+                <div class="question-text">Build a sortable table where clicking column headers sorts the data.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q90.</div>
+                <div class="question-text">Create a color picker that updates the background color of a div in real-time.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q91.</div>
+                <div class="question-text">Implement a countdown timer that can be started, paused, and reset.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q92.</div>
+                <div class="question-text">Build a password strength indicator that updates as the user types.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q93.</div>
+                <div class="question-text">Create a multi-step form with validation at each step.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q94.</div>
+                <div class="question-text">Implement a sticky navigation bar that becomes fixed when scrolling past a certain point.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q95.</div>
+                <div class="question-text">Build a notification system that displays toast messages with auto-dismiss functionality.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q96.</div>
+                <div class="question-text">Create a responsive sidebar that can be toggled open and closed.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q97.</div>
+                <div class="question-text">Implement lazy loading for images that loads them only when they enter the viewport.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q98.</div>
+                <div class="question-text">Build a simple calculator with basic operations using DOM manipulation.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q99.</div>
+                <div class="question-text">Create a progress bar that animates based on scroll position.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Q100.</div>
+                <div class="question-text">Implement a custom context menu that appears on right-click.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

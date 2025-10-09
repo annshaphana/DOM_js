@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript & DOM Answers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 36px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        
+        h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 25px;
+            border-left: 4px solid #4CAF50;
+            padding-left: 15px;
+            background: #f0f8f0;
+            padding: 12px 15px;
+        }
+        
+        .answer-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 5px;
+            border-left: 3px solid #4CAF50;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .question-text {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+        
+        .answer {
+            color: #333;
+            margin-top: 10px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+            font-size: 14px;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 8px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #45a049;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 40px;
+            }
+            
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <button class="download-btn" onclick="window.print()">📄 Download Answers PDF</button> -->
+    
+    <div class="container">
+        <div class="header">
+            <h1>JavaScript & DOM Answer Key</h1>
+            <p class="subtitle">Complete Solutions & Explanations</p>
+        </div>
+        
+        <div class="section">
+            <h2>Fundamentals - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q1. What are the different data types in JavaScript?</div>
+                <div class="answer">
+                    JavaScript has 8 data types:
+                    <ul>
+                        <li><strong>Primitive types:</strong> String, Number, Boolean, Undefined, Null, Symbol, BigInt</li>
+                        <li><strong>Non-primitive:</strong> Object (includes Arrays, Functions, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q2. Explain the difference between var, let, and const.</div>
+                <div class="answer">
+                    <ul>
+                        <li><code>var</code>: Function-scoped, can be re-declared and updated, hoisted with undefined</li>
+                        <li><code>let</code>: Block-scoped, cannot be re-declared but can be updated, hoisted but not initialized (TDZ)</li>
+                        <li><code>const</code>: Block-scoped, cannot be re-declared or updated (for primitives), must be initialized</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q3. What is the difference between == and === operators?</div>
+                <div class="answer">
+                    <ul>
+                        <li><code>==</code> (loose equality): Compares values after type coercion</li>
+                        <li><code>===</code> (strict equality): Compares both value and type without coercion</li>
+                    </ul>
+                    Example: <code>5 == "5"</code> is true, but <code>5 === "5"</code> is false
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q4. What is the difference between null and undefined?</div>
+                <div class="answer">
+                    <ul>
+                        <li><code>undefined</code>: Variable declared but not assigned a value, or function returns nothing</li>
+                        <li><code>null</code>: Intentional absence of value, explicitly assigned by programmer</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q5. What are truthy and falsy values in JavaScript?</div>
+                <div class="answer">
+                    <strong>Falsy values:</strong> false, 0, -0, 0n, "" (empty string), null, undefined, NaN<br>
+                    <strong>Truthy values:</strong> Everything else including "0", "false", [], {}, function(){}
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q6. What is type coercion in JavaScript?</div>
+                <div class="answer">
+                    Type coercion is the automatic or implicit conversion of values from one data type to another.
+                    <br>Example: <code>"5" + 2 = "52"</code> (number coerced to string), <code>"5" - 2 = 3</code> (string coerced to number)
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q7. How do you check the type of a variable in JavaScript?</div>
+                <div class="answer">
+                    Use the <code>typeof</code> operator:
+<pre>typeof "hello"  // "string"
+typeof 42       // "number"
+typeof true     // "boolean"
+typeof {}       // "object"
+Array.isArray([]) // true (for arrays)</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Functions - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q8. What are the different ways to define a function in JavaScript?</div>
+                <div class="answer">
+<pre>// Function declaration
+function greet() { return "Hello"; }
+
+// Function expression
+const greet = function() { return "Hello"; };
+
+// Arrow function
+const greet = () => "Hello";
+
+// Constructor function
+const greet = new Function('return "Hello"');</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q9. What are arrow functions and how are they different from regular functions?</div>
+                <div class="answer">
+                    Arrow functions are a shorter syntax for writing functions:
+                    <ul>
+                        <li>Don't have their own <code>this</code> - inherit from parent scope</li>
+                        <li>Cannot be used as constructors</li>
+                        <li>Don't have <code>arguments</code> object</li>
+                        <li>Implicit return for single expressions</li>
+                    </ul>
+<pre>const add = (a, b) => a + b;</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q10. What are default parameters in functions?</div>
+                <div class="answer">
+                    Default parameters allow you to set default values for function parameters:
+<pre>function greet(name = "Guest") {
+    return `Hello, ${name}`;
+}
+greet();        // "Hello, Guest"
+greet("John");  // "Hello, John"</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q11. What is the rest parameter (...args)?</div>
+                <div class="answer">
+                    Rest parameter collects all remaining arguments into an array:
+<pre>function sum(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+sum(1, 2, 3, 4); // 10</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q12. Explain the concept of callback functions.</div>
+                <div class="answer">
+                    A callback is a function passed as an argument to another function, to be executed later:
+<pre>function processData(data, callback) {
+    const result = data * 2;
+    callback(result);
+}
+
+processData(5, function(result) {
+    console.log(result); // 10
+});</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Scope & Hoisting - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q13. What is hoisting in JavaScript?</div>
+                <div class="answer">
+                    Hoisting is JavaScript's behavior of moving declarations to the top of their scope before code execution.
+                    <ul>
+                        <li><code>var</code> declarations are hoisted and initialized with undefined</li>
+                        <li>Function declarations are fully hoisted</li>
+                        <li><code>let</code> and <code>const</code> are hoisted but not initialized (TDZ)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q14. Explain the difference between function scope and block scope.</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Function scope:</strong> Variables declared with <code>var</code> are accessible throughout the function</li>
+                        <li><strong>Block scope:</strong> Variables declared with <code>let</code> and <code>const</code> are only accessible within the block {}</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q15. What is the Temporal Dead Zone (TDZ)?</div>
+                <div class="answer">
+                    TDZ is the period between entering scope and variable initialization where <code>let</code> and <code>const</code> variables cannot be accessed:
+<pre>console.log(x); // ReferenceError
+let x = 5;</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q16. What is lexical scoping?</div>
+                <div class="answer">
+                    Lexical scoping means a variable's scope is determined by its position in the source code. Inner functions have access to variables in their outer scope.
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Closures - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q17. What is a closure in JavaScript? Provide an example.</div>
+                <div class="answer">
+                    A closure is a function that has access to variables in its outer (enclosing) function's scope, even after the outer function has returned:
+<pre>function outer() {
+    let count = 0;
+    return function inner() {
+        count++;
+        return count;
+    }
+}
+const counter = outer();
+counter(); // 1
+counter(); // 2</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q18. What are the practical uses of closures?</div>
+                <div class="answer">
+                    <ul>
+                        <li>Data privacy and encapsulation</li>
+                        <li>Creating factory functions</li>
+                        <li>Event handlers and callbacks</li>
+                        <li>Maintaining state in async operations</li>
+                        <li>Function currying</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q19. How do closures help in data privacy?</div>
+                <div class="answer">
+                    Closures create private variables that cannot be accessed from outside:
+<pre>function createBankAccount(initialBalance) {
+    let balance = initialBalance; // private
+    
+    return {
+        deposit: (amount) => balance += amount,
+        withdraw: (amount) => balance -= amount,
+        getBalance: () => balance
+    };
+}
+const account = createBankAccount(100);
+// balance is not directly accessible</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>The 'this' Keyword - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q20. What is the 'this' keyword in JavaScript?</div>
+                <div class="answer">
+                    <code>this</code> refers to the object that is executing the current function. Its value depends on how the function is called.
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q21. How does the value of 'this' change in different contexts?</div>
+                <div class="answer">
+                    <ul>
+                        <li>In a method: refers to the object</li>
+                        <li>Alone: refers to global object (window in browser)</li>
+                        <li>In a function: global object (or undefined in strict mode)</li>
+                        <li>In an event: refers to the element that received the event</li>
+                        <li>In arrow functions: inherits from parent scope</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q22. What is the difference between call(), apply(), and bind()?</div>
+                <div class="answer">
+<pre>const person = { name: "John" };
+
+function greet(greeting) {
+    return `${greeting}, ${this.name}`;
+}
+
+// call: invokes immediately, args separately
+greet.call(person, "Hello"); // "Hello, John"
+
+// apply: invokes immediately, args as array
+greet.apply(person, ["Hello"]); // "Hello, John"
+
+// bind: returns new function, doesn't invoke
+const boundGreet = greet.bind(person);
+boundGreet("Hello"); // "Hello, John"</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q23. How does 'this' behave in arrow functions?</div>
+                <div class="answer">
+                    Arrow functions don't have their own <code>this</code>. They inherit <code>this</code> from the parent scope (lexical scoping):
+<pre>const obj = {
+    name: "John",
+    regularFunc: function() {
+        console.log(this.name); // "John"
+    },
+    arrowFunc: () => {
+        console.log(this.name); // undefined (inherits from global)
+    }
+};</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Objects & Arrays - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q24. How do you create objects in JavaScript?</div>
+                <div class="answer">
+<pre>// Object literal
+const obj1 = { name: "John", age: 30 };
+
+// Constructor function
+function Person(name, age) {
+    this.name = name;
+    this.age = age;
+}
+const obj2 = new Person("John", 30);
+
+// Object.create()
+const obj3 = Object.create(null);
+
+// ES6 Class
+class Person {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+}
+const obj4 = new Person("John", 30);</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q25. What is object destructuring?</div>
+                <div class="answer">
+                    Extracting properties from objects into variables:
+<pre>const person = { name: "John", age: 30, city: "NYC" };
+
+const { name, age } = person;
+console.log(name); // "John"
+
+// With renaming
+const { name: fullName } = person;
+
+// With default values
+const { country = "USA" } = person;</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q26. What is array destructuring?</div>
+                <div class="answer">
+<pre>const colors = ["red", "green", "blue"];
+
+const [first, second] = colors;
+console.log(first); // "red"
+
+// Skipping elements
+const [, , third] = colors;
+console.log(third); // "blue"
+
+// With rest operator
+const [primary, ...others] = colors;</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q27. What is the spread operator (...)? </div>
+                <div class="answer">
+                    Expands iterables into individual elements:
+<pre>// Arrays
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5]; // [1, 2, 3, 4, 5]
+
+// Objects
+const obj1 = { a: 1, b: 2 };
+const obj2 = { ...obj1, c: 3 }; // {a:1, b:2, c:3}
+
+// Function arguments
+Math.max(...arr1); // 3</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q28. Explain common array methods: map(), filter(), reduce(), forEach().</div>
+                <div class="answer">
+<pre>const nums = [1, 2, 3, 4];
+
+// map: transforms each element
+nums.map(n => n * 2); // [2, 4, 6, 8]
+
+// filter: returns elements that pass test
+nums.filter(n => n > 2); // [3, 4]
+
+// reduce: reduces to single value
+nums.reduce((sum, n) => sum + n, 0); // 10
+
+// forEach: executes function for each element
+nums.forEach(n => console.log(n));</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q29. What is the difference between map() and forEach()?</div>
+                <div class="answer">
+                    <ul>
+                        <li><code>map()</code>: Returns a new array with transformed elements</li>
+                        <li><code>forEach()</code>: Returns undefined, used for side effects only</li>
+                        <li><code>map()</code> is chainable, <code>forEach()</code> is not</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Prototypes & Inheritance - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q30. What is the prototype chain in JavaScript?</div>
+                <div class="answer">
+                    When accessing a property, JavaScript first looks in the object itself, then in its prototype, then the prototype's prototype, and so on until reaching null. This chain is called the prototype chain.
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q31. How does prototypal inheritance work?</div>
+                <div class="answer">
+                    Objects inherit properties and methods from other objects through the prototype chain:
+<pre>function Animal(name) {
+    this.name = name;
+}
+Animal.prototype.speak = function() {
+    return `${this.name} makes a sound`;
+};
+
+const dog = new Animal("Dog");
+dog.speak(); // "Dog makes a sound"</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q32. What is the difference between __proto__ and prototype?</div>
+                <div class="answer">
+                    <ul>
+                        <li><code>prototype</code>: Property of constructor functions, used to add properties to instances</li>
+                        <li><code>__proto__</code>: Property of objects, points to the prototype of its constructor</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q33. Explain ES6 classes and how they relate to prototypes.</div>
+                <div class="answer">
+                    ES6 classes are syntactic sugar over prototypal inheritance:
+<pre>class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+    speak() {
+        return `${this.name} makes a sound`;
+    }
+}
+
+class Dog extends Animal {
+    speak() {
+        return `${this.name} barks`;
+    }
+}</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Asynchronous JavaScript - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q34. What is the event loop in JavaScript?</div>
+                <div class="answer">
+                    The event loop is a mechanism that handles asynchronous operations. It continuously checks the call stack and task queue, executing tasks from the queue when the stack is empty.
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q35. What are Promises? Explain their three states.</div>
+                <div class="answer">
+                    Promises represent the eventual completion or failure of an async operation.
+                    <ul>
+                        <li><strong>Pending:</strong> Initial state, neither fulfilled nor rejected</li>
+                        <li><strong>Fulfilled:</strong> Operation completed successfully</li>
+                        <li><strong>Rejected:</strong> Operation failed</li>
+                    </ul>
+<pre>const promise = new Promise((resolve, reject) => {
+    if (success) resolve(value);
+    else reject(error);
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q36. What is callback hell and how can you avoid it?</div>
+                <div class="answer">
+                    Callback hell is deeply nested callbacks that make code hard to read. Avoid it by:
+                    <ul>
+                        <li>Using Promises</li>
+                        <li>Using async/await</li>
+                        <li>Breaking code into named functions</li>
+                        <li>Using Promise chaining</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q37. Explain async and await.</div>
+                <div class="answer">
+                    <code>async</code> and <code>await</code> make asynchronous code look synchronous:
+<pre>async function fetchData() {
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error(error);
+    }
+}</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q38. What is the difference between Promise.all(), Promise.race(), and Promise.allSettled()?</div>
+                <div class="answer">
+<pre>// Promise.all: waits for all, fails if any fails
+Promise.all([p1, p2, p3]);
+
+// Promise.race: returns first settled promise
+Promise.race([p1, p2, p3]);
+
+// Promise.allSettled: waits for all, never fails
+Promise.allSettled([p1, p2, p3]);</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q39. What are setTimeout() and setInterval()?</div>
+                <div class="answer">
+<pre>// setTimeout: executes once after delay
+setTimeout(() => console.log("Hello"), 1000);
+
+// setInterval: executes repeatedly at intervals
+const id = setInterval(() => console.log("Hello"), 1000);
+clearInterval(id); // stop it</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>ES6+ Features - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q40. What is template literal and string interpolation?</div>
+                <div class="answer">
+<pre>const name = "John";
+const age = 30;
+
+// Template literal with backticks
+const message = `Hello, my name is ${name} and I'm ${age} years old`;
+
+// Multi-line strings
+const text = `Line 1
+Line 2
+Line 3`;</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q41. What are modules in JavaScript? Explain import and export.</div>
+                <div class="answer">
+<pre>// Export (utils.js)
+export const add = (a, b) => a + b;
+export default function multiply(a, b) {
+    return a * b;
+}
+
+// Import
+import multiply, { add } from './utils.js';
+import * as utils from './utils.js';</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q42. What are Sets and Maps in JavaScript?</div>
+                <div class="answer">
+<pre>// Set: collection of unique values
+const set = new Set([1, 2, 2, 3]);
+set.add(4);
+set.has(2); // true
+set.size; // 4
+
+// Map: key-value pairs with any type of key
+const map = new Map();
+map.set('key', 'value');
+map.set(123, 'number key');
+map.get('key'); // 'value'</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q43. What are Symbols in JavaScript?</div>
+                <div class="answer">
+                    Symbols are unique and immutable primitive values, often used as object property keys:
+<pre>const sym1 = Symbol('description');
+const sym2 = Symbol('description');
+sym1 === sym2; // false (each is unique)
+
+const obj = {
+    [sym1]: 'value'
+};</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q44. What are generators and iterators?</div>
+                <div class="answer">
+<pre>// Generator function
+function* numberGenerator() {
+    yield 1;
+    yield 2;
+    yield 3;
+}
+
+const gen = numberGenerator();
+gen.next(); // { value: 1, done: false }
+gen.next(); // { value: 2, done: false }
+
+// Iterator
+const arr = [1, 2, 3];
+const iterator = arr[Symbol.iterator]();</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Advanced Concepts - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q45. What is currying in JavaScript?</div>
+                <div class="answer">
+                    Currying transforms a function with multiple arguments into a sequence of functions each taking a single argument:
+<pre>// Regular function
+function add(a, b, c) {
+    return a + b + c;
+}
+
+// Curried function
+function curriedAdd(a) {
+    return function(b) {
+        return function(c) {
+            return a + b + c;
+        }
+    }
+}
+curriedAdd(1)(2)(3); // 6
+
+// Using arrow functions
+const add = a => b => c => a + b + c;</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q46. What is memoization and how do you implement it?</div>
+                <div class="answer">
+                    Memoization caches function results to improve performance:
+<pre>function memoize(fn) {
+    const cache = {};
+    return function(...args) {
+        const key = JSON.stringify(args);
+        if (cache[key]) {
+            return cache[key];
+        }
+        const result = fn(...args);
+        cache[key] = result;
+        return result;
+    };
+}
+
+const expensiveCalc = memoize((n) => {
+    console.log('Computing...');
+    return n * 2;
+});
+expensiveCalc(5); // Computing... 10
+expensiveCalc(5); // 10 (from cache)</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q47. What is debouncing and throttling? When would you use each?</div>
+                <div class="answer">
+<pre>// Debouncing: delays execution until after wait time
+function debounce(func, wait) {
+    let timeout;
+    return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func(...args), wait);
+    };
+}
+// Use case: search input, window resize
+
+// Throttling: limits execution to once per interval
+function throttle(func, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func(...args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+// Use case: scroll events, button clicks</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q48. Explain deep copy vs shallow copy. How do you perform each?</div>
+                <div class="answer">
+<pre>const original = { a: 1, b: { c: 2 } };
+
+// Shallow copy: only top level copied
+const shallow1 = { ...original };
+const shallow2 = Object.assign({}, original);
+
+// Deep copy: all levels copied
+const deep1 = JSON.parse(JSON.stringify(original));
+const deep2 = structuredClone(original); // Modern approach
+
+shallow1.b.c = 99;
+console.log(original.b.c); // 99 (affected)
+
+deep1.b.c = 99;
+console.log(original.b.c); // 2 (not affected)</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q49. What is the difference between synchronous and asynchronous code?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Synchronous:</strong> Code executes line by line, blocking next line until current completes</li>
+                        <li><strong>Asynchronous:</strong> Code doesn't block, allows other operations while waiting</li>
+                    </ul>
+<pre>// Synchronous
+console.log('1');
+console.log('2');
+console.log('3');
+// Output: 1, 2, 3
+
+// Asynchronous
+console.log('1');
+setTimeout(() => console.log('2'), 0);
+console.log('3');
+// Output: 1, 3, 2</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q50. What is event delegation and why is it useful?</div>
+                <div class="answer">
+                    Event delegation attaches a single event listener to a parent element instead of multiple listeners to children:
+<pre>// Instead of this:
+document.querySelectorAll('li').forEach(li => {
+    li.addEventListener('click', handleClick);
+});
+
+// Do this:
+document.querySelector('ul').addEventListener('click', (e) => {
+    if (e.target.tagName === 'LI') {
+        handleClick(e);
+    }
+});
+
+// Benefits: Better performance, works with dynamic elements</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Common Pitfalls & Best Practices - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q51. What is strict mode in JavaScript and why should you use it?</div>
+                <div class="answer">
+                    Strict mode eliminates some silent errors and prevents certain actions:
+<pre>'use strict';
+
+// Benefits:
+// - Prevents accidental global variables
+// - Throws errors for invalid operations
+// - Disables deprecated features
+// - Makes eval() safer
+// - Prevents duplicate parameter names</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q52. What are some common JavaScript mistakes to avoid?</div>
+                <div class="answer">
+                    <ul>
+                        <li>Not using strict mode</li>
+                        <li>Forgetting 'var', 'let', or 'const' (creates global variables)</li>
+                        <li>Confusing == with ===</li>
+                        <li>Modifying arrays while iterating</li>
+                        <li>Not handling async errors</li>
+                        <li>Creating memory leaks with event listeners</li>
+                        <li>Mutating function parameters</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q53. How do you handle errors in JavaScript?</div>
+                <div class="answer">
+<pre>// Try-catch for synchronous code
+try {
+    const result = riskyOperation();
+} catch (error) {
+    console.error(error.message);
+} finally {
+    cleanup();
+}
+
+// For promises
+promise
+    .then(result => console.log(result))
+    .catch(error => console.error(error));
+
+// For async/await
+async function fetchData() {
+    try {
+        const data = await fetch(url);
+        return data;
+    } catch (error) {
+        console.error(error);
+    }
+}</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q54. What is the difference between for...in and for...of loops?</div>
+                <div class="answer">
+<pre>const arr = ['a', 'b', 'c'];
+
+// for...in: iterates over keys/indices
+for (let key in arr) {
+    console.log(key); // 0, 1, 2
+}
+
+// for...of: iterates over values
+for (let value of arr) {
+    console.log(value); // 'a', 'b', 'c'
+}
+
+// for...in works with objects
+const obj = {a: 1, b: 2};
+for (let key in obj) {
+    console.log(key); // 'a', 'b'
+}</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q55. What are JavaScript design patterns? Name a few common ones.</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Module Pattern:</strong> Encapsulation and privacy</li>
+                        <li><strong>Singleton:</strong> Single instance of a class</li>
+                        <li><strong>Observer:</strong> Subscribe to events/changes</li>
+                        <li><strong>Factory:</strong> Create objects without specifying exact class</li>
+                        <li><strong>Prototype:</strong> Create objects based on template</li>
+                        <li><strong>MVC:</strong> Model-View-Controller architecture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>DOM Theory - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q56. What is the DOM (Document Object Model)?</div>
+                <div class="answer">
+                    The DOM is a programming interface for HTML documents. It represents the page as a tree structure of nodes that can be manipulated with JavaScript. Each HTML element is a node in this tree.
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q57. What are the different methods to select elements in the DOM?</div>
+                <div class="answer">
+<pre>// By ID (returns single element)
+document.getElementById('myId');
+
+// By class name (returns HTMLCollection)
+document.getElementsByClassName('myClass');
+
+// By tag name (returns HTMLCollection)
+document.getElementsByTagName('div');
+
+// Query selector (returns first match)
+document.querySelector('.myClass');
+
+// Query selector all (returns NodeList)
+document.querySelectorAll('.myClass');</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q58. Explain the difference between innerHTML, innerText, and textContent.</div>
+                <div class="answer">
+<pre>const div = document.querySelector('div');
+
+// innerHTML: gets/sets HTML content
+div.innerHTML = '&lt;p&gt;Hello&lt;/p&gt;'; // Renders as paragraph
+
+// innerText: gets/sets visible text (respects CSS)
+div.innerText = 'Hello'; // Plain text, respects styling
+
+// textContent: gets/sets all text (ignores styling)
+div.textContent = 'Hello'; // Plain text, faster
+
+// Key differences:
+// - innerHTML can execute scripts (XSS risk)
+// - innerText is affected by CSS (slower)
+// - textContent is fastest, returns all text</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q59. What is event bubbling and event capturing?</div>
+                <div class="answer">
+                    <strong>Event Bubbling:</strong> Event starts from target element and bubbles up to parent elements<br>
+                    <strong>Event Capturing:</strong> Event starts from root and travels down to target element
+<pre>element.addEventListener('click', handler, false); // Bubbling (default)
+element.addEventListener('click', handler, true);  // Capturing
+
+// Stop propagation
+event.stopPropagation();</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q60. What is the difference between addEventListener() and onclick?</div>
+                <div class="answer">
+<pre>// onclick: only one handler, overwrites previous
+element.onclick = function() { console.log('First'); };
+element.onclick = function() { console.log('Second'); };
+// Only "Second" executes
+
+// addEventListener: multiple handlers allowed
+element.addEventListener('click', () => console.log('First'));
+element.addEventListener('click', () => console.log('Second'));
+// Both execute
+
+// addEventListener also supports:
+// - Event capturing/bubbling control
+// - removeEventListener
+// - Better separation of concerns</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q61. What is event delegation?</div>
+                <div class="answer">
+                    Attaching event listener to a parent element to handle events on child elements:
+<pre>// Instead of adding listeners to each button
+document.querySelector('.button-container')
+    .addEventListener('click', (e) => {
+        if (e.target.matches('button')) {
+            console.log('Button clicked:', e.target.textContent);
+        }
+    });
+
+// Works for dynamically added buttons too!</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q62. How do you prevent default behavior of an event?</div>
+                <div class="answer">
+<pre>// Prevent form submission
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Handle form data with JavaScript
+});
+
+// Prevent link navigation
+link.addEventListener('click', (e) => {
+    e.preventDefault();
+    // Custom behavior
+});</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>DOM Logic-Based - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q63. Write code to change the background color of all paragraphs to yellow when a button is clicked.</div>
+                <div class="answer">
+<pre>const button = document.querySelector('button');
+button.addEventListener('click', () => {
+    const paragraphs = document.querySelectorAll('p');
+    paragraphs.forEach(p => {
+        p.style.backgroundColor = 'yellow';
+    });
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q64. How would you create a new div element, add a class to it, set its text content, and append it to the body?</div>
+                <div class="answer">
+<pre>const newDiv = document.createElement('div');
+newDiv.className = 'my-class';
+// or newDiv.classList.add('my-class');
+newDiv.textContent = 'Hello World';
+document.body.appendChild(newDiv);</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q65. Write code to toggle a CSS class on an element when clicked.</div>
+                <div class="answer">
+<pre>const element = document.querySelector('.toggle-me');
+element.addEventListener('click', () => {
+    element.classList.toggle('active');
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q66. How would you remove all child elements from a parent element?</div>
+                <div class="answer">
+<pre>const parent = document.querySelector('.parent');
+
+// Method 1: innerHTML
+parent.innerHTML = '';
+
+// Method 2: while loop
+while (parent.firstChild) {
+    parent.removeChild(parent.firstChild);
+}
+
+// Method 3: replaceChildren (modern)
+parent.replaceChildren();</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q67. Write code to count the number of li elements in a ul list.</div>
+                <div class="answer">
+<pre>const ul = document.querySelector('ul');
+const count = ul.querySelectorAll('li').length;
+console.log(`Number of list items: ${count}`);</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q68. How would you get all elements with a specific class and change their text color to red?</div>
+                <div class="answer">
+<pre>const elements = document.querySelectorAll('.my-class');
+elements.forEach(el => {
+    el.style.color = 'red';
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q69. Write code to add a click event listener to multiple buttons using event delegation.</div>
+                <div class="answer">
+<pre>const container = document.querySelector('.button-container');
+container.addEventListener('click', (e) => {
+    if (e.target.tagName === 'BUTTON') {
+        console.log('Button clicked:', e.target.textContent);
+        // Handle button click
+    }
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q70. How would you create a simple form validator that checks if an input field is empty?</div>
+                <div class="answer">
+<pre>const form = document.querySelector('form');
+const input = document.querySelector('#username');
+const error = document.querySelector('.error');
+
+form.addEventListener('submit', (e) => {
+    if (input.value.trim() === '') {
+        e.preventDefault();
+        error.textContent = 'This field is required';
+        input.classList.add('invalid');
+    } else {
+        error.textContent = '';
+        input.classList.remove('invalid');
+    }
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q71. Write code to show/hide a dropdown menu when clicking a button.</div>
+                <div class="answer">
+<pre>const button = document.querySelector('.dropdown-btn');
+const menu = document.querySelector('.dropdown-menu');
+
+button.addEventListener('click', () => {
+    menu.classList.toggle('show');
+    // Or: menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q72. How would you change an image source when hovering over it?</div>
+                <div class="answer">
+<pre>const img = document.querySelector('img');
+const originalSrc = img.src;
+const hoverSrc = 'hover-image.jpg';
+
+img.addEventListener('mouseenter', () => {
+    img.src = hoverSrc;
+});
+
+img.addEventListener('mouseleave', () => {
+    img.src = originalSrc;
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q73. Write code to disable a submit button until all required fields are filled.</div>
+                <div class="answer">
+<pre>const form = document.querySelector('form');
+const submitBtn = document.querySelector('button[type="submit"]');
+const requiredFields = form.querySelectorAll('[required]');
+
+function checkForm() {
+    const allFilled = Array.from(requiredFields).every(field => {
+        return field.value.trim() !== '';
+    });
+    submitBtn.disabled = !allFilled;
+}
+
+requiredFields.forEach(field => {
+    field.addEventListener('input', checkForm);
+});
+
+checkForm(); // Initial check</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q74. How would you get the value from an input field and display it in a paragraph?</div>
+                <div class="answer">
+<pre>const input = document.querySelector('#myInput');
+const paragraph = document.querySelector('#output');
+const button = document.querySelector('#submitBtn');
+
+button.addEventListener('click', () => {
+    paragraph.textContent = input.value;
+});
+
+// Or real-time update
+input.addEventListener('input', () => {
+    paragraph.textContent = input.value;
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q75. Write code to add a new item to a to-do list when the user presses Enter.</div>
+                <div class="answer">
+<pre>const input = document.querySelector('#todoInput');
+const list = document.querySelector('#todoList');
+
+input.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && input.value.trim() !== '') {
+        const li = document.createElement('li');
+        li.textContent = input.value;
+        list.appendChild(li);
+        input.value = '';
+    }
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q76. How would you clone an element and append it to a different parent?</div>
+                <div class="answer">
+<pre>const original = document.querySelector('#original');
+const newParent = document.querySelector('#newParent');
+
+// Shallow clone (element only)
+const shallowClone = original.cloneNode(false);
+
+// Deep clone (element + children)
+const deepClone = original.cloneNode(true);
+
+newParent.appendChild(deepClone);</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q77. Write code to highlight all links on a page when the user presses a specific key.</div>
+                <div class="answer">
+<pre>document.addEventListener('keydown', (e) => {
+    if (e.key === 'h' || e.key === 'H') {
+        const links = document.querySelectorAll('a');
+        links.forEach(link => {
+            link.style.backgroundColor = 'yellow';
+            link.style.color = 'black';
+        });
+    }
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q78. How would you create a modal/popup that opens on button click and closes when clicking outside?</div>
+                <div class="answer">
+<pre>const openBtn = document.querySelector('#openModal');
+const modal = document.querySelector('.modal');
+const modalContent = document.querySelector('.modal-content');
+
+openBtn.addEventListener('click', () => {
+    modal.style.display = 'block';
+});
+
+modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+
+// Close button
+const closeBtn = document.querySelector('.close');
+closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q79. Write code to filter a list of items based on user input in a search box.</div>
+                <div class="answer">
+<pre>const searchInput = document.querySelector('#search');
+const items = document.querySelectorAll('.item');
+
+searchInput.addEventListener('input', () => {
+    const searchTerm = searchInput.value.toLowerCase();
+    
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q80. How would you implement a character counter for a textarea that updates in real-time?</div>
+                <div class="answer">
+<pre>const textarea = document.querySelector('textarea');
+const counter = document.querySelector('.char-count');
+const maxLength = 200;
+
+textarea.addEventListener('input', () => {
+    const currentLength = textarea.value.length;
+    counter.textContent = `${currentLength} / ${maxLength}`;
+    
+    if (currentLength > maxLength) {
+        counter.style.color = 'red';
+    } else {
+        counter.style.color = 'black';
+    }
+});</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Advanced DOM Challenges - Answers</h2>
+            
+            <div class="answer-block">
+                <div class="question-number">Q81. Create a tab navigation system that switches between different content sections.</div>
+                <div class="answer">
+<pre>const tabs = document.querySelectorAll('.tab');
+const contents = document.querySelectorAll('.content');
+
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        // Remove active class from all
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+        
+        // Add active to clicked tab and corresponding content
+        tab.classList.add('active');
+        const contentId = tab.dataset.tab;
+        document.getElementById(contentId).classList.add('active');
+    });
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q82. Implement a simple accordion menu where clicking a header toggles the content visibility.</div>
+                <div class="answer">
+<pre>const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+accordionHeaders.forEach(header => {
+    header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const isActive = header.classList.contains('active');
+        
+        // Close all accordions
+        accordionHeaders.forEach(h => {
+            h.classList.remove('active');
+            h.nextElementSibling.style.display = 'none';
+        });
+        
+        // Open clicked accordion if it wasn't active
+        if (!isActive) {
+            header.classList.add('active');
+            content.style.display = 'block';
+        }
+    });
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q83. Build a dynamic table that allows users to add and delete rows.</div>
+                <div class="answer">
+<pre>const table = document.querySelector('table tbody');
+const addBtn = document.querySelector('#addRow');
+
+addBtn.addEventListener('click', () => {
+    const row = table.insertRow();
+    row.innerHTML = `
+        <td><input type="text" placeholder="Name"></td>
+        <td><input type="text" placeholder="Email"></td>
+        <td><button class="delete-btn">Delete</button></td>
+    `;
+});
+
+// Event delegation for delete buttons
+table.addEventListener('click', (e) => {
+    if (e.target.classList.contains('delete-btn')) {
+        e.target.closest('tr').remove();
+    }
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q84. Create a drag-and-drop interface to reorder list items.</div>
+                <div class="answer">
+<pre>const items = document.querySelectorAll('.draggable');
+let draggedItem = null;
+
+items.forEach(item => {
+    item.addEventListener('dragstart', () => {
+        draggedItem = item;
+        item.classList.add('dragging');
+    });
+    
+    item.addEventListener('dragend', () => {
+        item.classList.remove('dragging');
+    });
+    
+    item.addEventListener('dragover', (e) => {
+        e.preventDefault();
+    });
+    
+    item.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (draggedItem !== item) {
+            const allItems = [...item.parentNode.children];
+            const draggedIndex = allItems.indexOf(draggedItem);
+            const targetIndex = allItems.indexOf(item);
+            
+            if (draggedIndex < targetIndex) {
+                item.after(draggedItem);
+            } else {
+                item.before(draggedItem);
+            }
+        }
+    });
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q85. Implement infinite scrolling that loads more content when reaching the bottom of the page.</div>
+                <div class="answer">
+<pre>let page = 1;
+let loading = false;
+
+window.addEventListener('scroll', () => {
+    if (loading) return;
+    
+    const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+    
+    if (scrollTop + clientHeight >= scrollHeight - 5) {
+        loadMoreContent();
+    }
+});
+
+async function loadMoreContent() {
+    loading = true;
+    
+    // Simulate API call
+    const newItems = await fetchItems(page);
+    const container = document.querySelector('#content');
+    
+    newItems.forEach(item => {
+        const div = document.createElement('div');
+        div.textContent = item;
+        container.appendChild(div);
+    });
+    
+    page++;
+    loading = false;
+}</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q86. Build a star rating system where users can click to select a rating.</div>
+                <div class="answer">
+<pre>const stars = document.querySelectorAll('.star');
+let rating = 0;
+
+stars.forEach((star, index) => {
+    star.addEventListener('click', () => {
+        rating = index + 1;
+        updateStars();
+    });
+    
+    star.addEventListener('mouseenter', () => {
+        highlightStars(index + 1);
+    });
+});
+
+const container = document.querySelector('.star-rating');
+container.addEventListener('mouseleave', () => {
+    updateStars();
+});
+
+function highlightStars(count) {
+    stars.forEach((star, index) => {
+        star.classList.toggle('highlighted', index < count);
+    });
+}
+
+function updateStars() {
+    stars.forEach((star, index) => {
+        star.classList.toggle('active', index < rating);
+        star.classList.remove('highlighted');
+    });
+}</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q87. Create an image slider/carousel with previous and next buttons.</div>
+                <div class="answer">
+<pre>const images = document.querySelectorAll('.slide');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+let currentSlide = 0;
+
+function showSlide(n) {
+    images.forEach(img => img.style.display = 'none');
+    
+    if (n >= images.length) currentSlide = 0;
+    if (n < 0) currentSlide = images.length - 1;
+    
+    images[currentSlide].style.display = 'block';
+}
+
+nextBtn.addEventListener('click', () => {
+    currentSlide++;
+    showSlide(currentSlide);
+});
+
+prevBtn.addEventListener('click', () => {
+    currentSlide--;
+    showSlide(currentSlide);
+});
+
+showSlide(currentSlide);</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q88. Implement a search autocomplete feature that shows suggestions as the user types.</div>
+                <div class="answer">
+<pre>const searchInput = document.querySelector('#search');
+const suggestions = document.querySelector('#suggestions');
+const data = ['Apple', 'Banana', 'Orange', 'Mango', 'Pineapple'];
+
+searchInput.addEventListener('input', () => {
+    const value = searchInput.value.toLowerCase();
+    suggestions.innerHTML = '';
+    
+    if (value.length === 0) return;
+    
+    const matches = data.filter(item => 
+        item.toLowerCase().includes(value)
+    );
+    
+    matches.forEach(match => {
+        const div = document.createElement('div');
+        div.textContent = match;
+        div.addEventListener('click', () => {
+            searchInput.value = match;
+            suggestions.innerHTML = '';
+        });
+        suggestions.appendChild(div);
+    });
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q89. Build a sortable table where clicking column headers sorts the data.</div>
+                <div class="answer">
+<pre>const headers = document.querySelectorAll('th[data-sort]');
+
+headers.forEach(header => {
+    header.addEventListener('click', () => {
+        const column = header.dataset.sort;
+        const table = header.closest('table');
+        const tbody = table.querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const isAscending = header.classList.contains('asc');
+        
+        // Clear all sort indicators
+        headers.forEach(h => h.classList.remove('asc', 'desc'));
+        
+        // Sort rows
+        rows.sort((a, b) => {
+            const aValue = a.children[column].textContent;
+            const bValue = b.children[column].textContent;
+            
+            if (!isNaN(aValue) && !isNaN(bValue)) {
+                return isAscending ? bValue - aValue : aValue - bValue;
+            }
+            
+            return isAscending ? 
+                bValue.localeCompare(aValue) : 
+                aValue.localeCompare(bValue);
+        });
+        
+        // Update sort indicator
+        header.classList.toggle('asc', !isAscending);
+        header.classList.toggle('desc', isAscending);
+        
+        // Append sorted rows
+        rows.forEach(row => tbody.appendChild(row));
+    });
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q90. Create a color picker that updates the background color of a div in real-time.</div>
+                <div class="answer">
+<pre>const colorPicker = document.querySelector('#colorPicker');
+const targetDiv = document.querySelector('#colorBox');
+const colorDisplay = document.querySelector('#colorValue');
+
+colorPicker.addEventListener('input', (e) => {
+    const color = e.target.value;
+    targetDiv.style.backgroundColor = color;
+    colorDisplay.textContent = color;
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q91. Implement a countdown timer that can be started, paused, and reset.</div>
+                <div class="answer">
+<pre>let timeLeft = 60;
+let timerId = null;
+const display = document.querySelector('#timer');
+const startBtn = document.querySelector('#start');
+const pauseBtn = document.querySelector('#pause');
+const resetBtn = document.querySelector('#reset');
+
+function updateDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    display.textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+startBtn.addEventListener('click', () => {
+    if (timerId) return;
+    timerId = setInterval(() => {
+        timeLeft--;
+        updateDisplay();
+        if (timeLeft === 0) {
+            clearInterval(timerId);
+            timerId = null;
+            alert('Time is up!');
+        }
+    }, 1000);
+});
+
+pauseBtn.addEventListener('click', () => {
+    clearInterval(timerId);
+    timerId = null;
+});
+
+resetBtn.addEventListener('click', () => {
+    clearInterval(timerId);
+    timerId = null;
+    timeLeft = 60;
+    updateDisplay();
+});
+
+updateDisplay();</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q92. Build a password strength indicator that updates as the user types.</div>
+                <div class="answer">
+<pre>const passwordInput = document.querySelector('#password');
+const strengthBar = document.querySelector('.strength-bar');
+const strengthText = document.querySelector('.strength-text');
+
+passwordInput.addEventListener('input', () => {
+    const password = passwordInput.value;
+    let strength = 0;
+    
+    // Check length
+    if (password.length >= 8) strength++;
+    if (password.length >= 12) strength++;
+    
+    // Check for different character types
+    if (/[a-z]/.test(password)) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[^a-zA-Z0-9]/.test(password)) strength++;
+    
+    // Update UI
+    const percentage = (strength / 6) * 100;
+    strengthBar.style.width = percentage + '%';
+    
+    if (strength <= 2) {
+        strengthBar.className = 'strength-bar weak';
+        strengthText.textContent = 'Weak';
+    } else if (strength <= 4) {
+        strengthBar.className = 'strength-bar medium';
+        strengthText.textContent = 'Medium';
+    } else {
+        strengthBar.className = 'strength-bar strong';
+        strengthText.textContent = 'Strong';
+    }
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q93. Create a multi-step form with validation at each step.</div>
+                <div class="answer">
+<pre>const steps = document.querySelectorAll('.step');
+const nextBtns = document.querySelectorAll('.next-btn');
+const prevBtns = document.querySelectorAll('.prev-btn');
+let currentStep = 0;
+
+function showStep(n) {
+    steps.forEach(step => step.classList.remove('active'));
+    steps[n].classList.add('active');
+}
+
+nextBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const currentStepElement = steps[currentStep];
+        const inputs = currentStepElement.querySelectorAll('input[required]');
+        let valid = true;
+        
+        inputs.forEach(input => {
+            if (!input.value.trim()) {
+                input.classList.add('error');
+                valid = false;
+            } else {
+                input.classList.remove('error');
+            }
+        });
+        
+        if (valid && currentStep < steps.length - 1) {
+            currentStep++;
+            showStep(currentStep);
+        }
+    });
+});
+
+prevBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    });
+});
+
+showStep(currentStep);</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q94. Implement a sticky navigation bar that becomes fixed when scrolling past a certain point.</div>
+                <div class="answer">
+<pre>const navbar = document.querySelector('.navbar');
+const navbarOffset = navbar.offsetTop;
+
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset >= navbarOffset) {
+        navbar.classList.add('sticky');
+        // Add padding to body to prevent jump
+        document.body.style.paddingTop = navbar.offsetHeight + 'px';
+    } else {
+        navbar.classList.remove('sticky');
+        document.body.style.paddingTop = '0';
+    }
+});
+
+// CSS needed:
+// .sticky { position: fixed; top: 0; width: 100%; z-index: 100; }</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q95. Build a notification system that displays toast messages with auto-dismiss functionality.</div>
+                <div class="answer">
+<pre>function showNotification(message, type = 'info', duration = 3000) {
+    const container = document.querySelector('.notification-container') || 
+        createContainer();
+    
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    
+    const closeBtn = document.createElement('span');
+    closeBtn.className = 'close-btn';
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', () => {
+        removeNotification(notification);
+    });
+    
+    notification.appendChild(closeBtn);
+    container.appendChild(notification);
+    
+    // Auto dismiss
+    setTimeout(() => {
+        removeNotification(notification);
+    }, duration);
+}
+
+function removeNotification(notification) {
+    notification.classList.add('fade-out');
+    setTimeout(() => notification.remove(), 300);
+}
+
+function createContainer() {
+    const container = document.createElement('div');
+    container.className = 'notification-container';
+    document.body.appendChild(container);
+    return container;
+}
+
+// Usage:
+// showNotification('Success!', 'success');
+// showNotification('Error occurred', 'error');</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q96. Create a responsive sidebar that can be toggled open and closed.</div>
+                <div class="answer">
+<pre>const toggleBtn = document.querySelector('#sidebarToggle');
+const sidebar = document.querySelector('.sidebar');
+const overlay = document.querySelector('.overlay');
+
+toggleBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+    document.body.classList.toggle('no-scroll');
+});
+
+overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+    document.body.classList.remove('no-scroll');
+});
+
+// Close on ESC key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.classList.remove('no-scroll');
+    }
+});</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q97. Implement lazy loading for images that loads them only when they enter the viewport.</div>
+                <div class="answer">
+<pre>// Modern approach using Intersection Observer
+const images = document.querySelectorAll('img[data-src]');
+
+const imageObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.classList.add('loaded');
+            observer.unobserve(img);
+        }
+    });
+}, {
+    rootMargin: '50px' // Start loading 50px before visible
+});
+
+images.forEach(img => imageObserver.observe(img));
+
+// HTML: <img data-src="image.jpg" alt="Description"></pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q98. Build a simple calculator with basic operations using DOM manipulation.</div>
+                <div class="answer">
+<pre>const display = document.querySelector('.display');
+const buttons = document.querySelectorAll('.btn');
+let currentInput = '0';
+let previousInput = '';
+let operation = null;
+
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        const value = button.dataset.value;
+        
+        if (value >= '0' && value <= '9' || value === '.') {
+            if (currentInput === '0') {
+                currentInput = value;
+            } else {
+                currentInput += value;
+            }
+        } else if (['+', '-', '*', '/'].includes(value)) {
+            if (previousInput && operation) {
+                calculate();
+            }
+            previousInput = currentInput;
+            currentInput = '0';
+            operation = value;
+        } else if (value === '=') {
+            calculate();
+            operation = null;
+            previousInput = '';
+        } else if (value === 'C') {
+            currentInput = '0';
+            previousInput = '';
+            operation = null;
+        }
+        
+        display.textContent = currentInput;
+    });
+});
+
+function calculate() {
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+    
+    switch(operation) {
+        case '+': currentInput = (prev + current).toString(); break;
+        case '-': currentInput = (prev - current).toString(); break;
+        case '*': currentInput = (prev * current).toString(); break;
+        case '/': currentInput = (prev / current).toString(); break;
+    }
+}</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q99. Create a progress bar that animates based on scroll position.</div>
+                <div class="answer">
+<pre>const progressBar = document.querySelector('.progress-bar');
+
+window.addEventListener('scroll', () => {
+    const windowHeight = document.documentElement.scrollHeight - 
+                         document.documentElement.clientHeight;
+    const scrolled = (window.pageYOffset / windowHeight) * 100;
+    
+    progressBar.style.width = scrolled + '%';
+});
+
+// CSS needed:
+// .progress-bar {
+//     position: fixed;
+//     top: 0;
+//     left: 0;
+//     height: 4px;
+//     background: #007bff;
+//     z-index: 9999;
+//     transition: width 0.1s;
+// }</pre>
+                </div>
+            </div>
+            
+            <div class="answer-block">
+                <div class="question-number">Q100. Implement a custom context menu that appears on right-click.</div>
+                <div class="answer">
+<pre>const contextMenu = document.querySelector('.context-menu');
+
+document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    
+    const { clientX: mouseX, clientY: mouseY } = e;
+    
+    // Position menu
+    contextMenu.style.top = `${mouseY}px`;
+    contextMenu.style.left = `${mouseX}px`;
+    contextMenu.classList.add('active');
+});
+
+// Close menu on click
+document.addEventListener('click', () => {
+    contextMenu.classList.remove('active');
+});
+
+// Menu item actions
+const menuItems = contextMenu.querySelectorAll('.menu-item');
+menuItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const action = item.dataset.action;
+        console.log(`Action: ${action}`);
+        contextMenu.classList.remove('active');
+    });
+});
+
+// HTML:
+// <div class="context-menu">
+//     <div class="menu-item" data-action="copy">Copy</div>
+//     <div class="menu-item" data-action="paste">Paste</div>
+//     <div class="menu-item" data-action="delete">Delete</div>
+// </div></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; padding: 30px; border-top: 2px solid #4CAF50;">
+            <h3 style="color: #4CAF50; margin-bottom: 10px;">End of Answer Key</h3>
+            <p style="color: #666;">Practice these questions to master JavaScript and DOM manipulation!</p>
+        </div>
+    </div>
+</body>
+</html>
